@@ -1,0 +1,140 @@
+---
+import { company, type Lang } from "../data/company";
+import { local, path } from "../data/pages";
+import { types } from "../data/planner";
+import Icon from "./Icon.astro";
+import "../styles/contact-mailbox.css";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = local(lang);
+const email = company.mailboxes.info;
+const sizes = ["1–10", "11–50", "51–200", "201–500", t("Más de 500", "Over 500")];
+---
+
+<section class="contact-mailbox" id="buzon" aria-labelledby="mailbox-heading">
+  <div class="wrap mailbox-layout">
+    <div class="mailbox-intro">
+      <h2 id="mailbox-heading">{t("Hablemos de tu próximo evento", "Let’s talk about your next event")}</h2>
+      <p>{t(
+        "¿Tienes en mente un evento, un viaje o una celebración? Cuéntanos qué necesitas y te ayudamos a darle forma.",
+        "Planning an event, a trip or a celebration? Tell us what you need and we’ll help you shape it.",
+      )}</p>
+      {email && <a class="editorial-link" href={"mailto:" + email}>{email}</a>}
+      {company.phone && <a class="editorial-link" href={"tel:" + company.phone}>{company.phone}</a>}
+      {company.whatsapp && <a class="editorial-link" href={"https://wa.me/" + company.whatsapp}>WhatsApp</a>}
+    </div>
+
+    <form class="mailbox-form" data-mailbox data-email={email} method="post">
+      <div class="mailbox-fields">
+        <div>
+          <label for="mailbox-name">{t("Nombre", "First name")} <span aria-hidden="true">*</span></label>
+          <input id="mailbox-name" name="name" autocomplete="given-name" maxlength="80" placeholder={t("Tu nombre", "Your first name")} required />
+        </div>
+        <div>
+          <label for="mailbox-surname">{t("Apellidos", "Last name")}</label>
+          <input id="mailbox-surname" name="surname" autocomplete="family-name" maxlength="80" placeholder={t("Tus apellidos", "Your last name")} />
+        </div>
+        <div>
+          <label for="mailbox-email">{t("Correo electrónico", "Email address")} <span aria-hidden="true">*</span></label>
+          <input id="mailbox-email" name="email" type="email" autocomplete="email" maxlength="180" placeholder={t("nombre@ejemplo.com", "name@example.com")} required />
+        </div>
+        <div>
+          <label for="mailbox-phone">{t("Teléfono", "Phone number")}</label>
+          <input id="mailbox-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" />
+        </div>
+        <div>
+          <label for="mailbox-company">{t("Empresa", "Company")}</label>
+          <input id="mailbox-company" name="company" autocomplete="organization" maxlength="100" />
+        </div>
+        <div>
+          <label for="mailbox-role">{t("Cargo", "Job title")}</label>
+          <input id="mailbox-role" name="role" autocomplete="organization-title" maxlength="80" />
+        </div>
+        <div>
+          <label for="mailbox-type">{t("Tipo de proyecto", "Project type")}</label>
+          <select id="mailbox-type" name="type">
+            <option value="">{t("Selecciona una opción", "Select an option")}</option>
+            {types.map(([key, copy]) => <option value={key}>{copy[lang]}</option>)}
+          </select>
+        </div>
+        <div>
+          <label for="mailbox-size">{t("Tamaño de la empresa", "Company size")}</label>
+          <select id="mailbox-size" name="size">
+            <option value="">{t("Selecciona el tamaño", "Select company size")}</option>
+            {sizes.map((size) => <option>{size}</option>)}
+          </select>
+        </div>
+        <div class="mailbox-message">
+          <label for="mailbox-message">{t("Cuéntanos qué necesitas", "Your message")} <span aria-hidden="true">*</span></label>
+          <textarea id="mailbox-message" name="message" rows="4" maxlength="800" required></textarea>
+        </div>
+      </div>
+      <div class="mailbox-privacy">
+        <input id="mailbox-consent" name="consent" type="checkbox" required />
+        <label for="mailbox-consent">{t("Acepto que mis datos se usen para responder a esta consulta.", "I agree to my details being used to respond to this enquiry.")}</label>
+        <a href={path(lang, "legal") + "#privacidad"}>{t("Privacidad", "Privacy")}</a>
+      </div>
+      <div class="mailbox-actions">
+        <button class="ent-action" type="submit" disabled>
+          {email ? t("Abrir en mi correo", "Open in my email app") : t("Descargar consulta", "Download enquiry")}
+          <Icon />
+        </button>
+        <p data-mailbox-help role="status">
+          {email
+            ? t("El borrador se abre en tu aplicación de correo para que lo envíes.", "The draft opens in your email app so you can send it.")
+            : t("La consulta se descarga como borrador.", "Download your enquiry as a draft.")}
+        </p>
+      </div>
+    </form>
+  </div>
+</section>
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>("[data-mailbox]")) {
+    const spanish = document.documentElement.lang === "es";
+    const help = form.querySelector<HTMLElement>("[data-mailbox-help]")!;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const fields = new FormData(form);
+      const read = (key: string) => String(fields.get(key) ?? "").trim();
+      const message = read("message");
+      const name = read("name");
+      if (!name || !message) {
+        help.textContent = spanish ? "Escribe tu nombre y un mensaje." : "Enter your name and a message.";
+        (form.elements.namedItem(name ? "message" : "name") as HTMLElement).focus();
+        return;
+      }
+
+      const details = [
+        [spanish ? "Nombre" : "Name", [name, read("surname")].filter(Boolean).join(" ")],
+        [spanish ? "Correo" : "Email", read("email")],
+        [spanish ? "Teléfono" : "Phone", read("phone")],
+        [spanish ? "Empresa" : "Company", read("company")],
+        [spanish ? "Cargo" : "Job title", read("role")],
+        [spanish ? "Tipo de proyecto" : "Project type", read("type")
+          ? (form.elements.namedItem("type") as HTMLSelectElement).selectedOptions[0].text
+          : ""],
+        [spanish ? "Tamaño de la empresa" : "Company size", read("size")],
+      ].filter(([, value]) => value).map(([label, value]) => label + " — " + value);
+      const subject = spanish ? "Consulta para México Signature" : "Mexico Signature enquiry";
+      const draft = [message, "", ...details].join("\r\n");
+      if (form.dataset.email) {
+        const recipient = encodeURIComponent(form.dataset.email).replace("%40", "@");
+        const link = document.createElement("a");
+        link.href = "mailto:" + recipient + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(draft);
+        document.body.append(link);
+        link.click();
+        link.remove();
+        help.textContent = spanish ? "Revisa tu aplicación de correo para enviar la consulta." : "Check your email app to send the enquiry.";
+        return;
+      }
+      const file = URL.createObjectURL(new Blob([subject, "\r\n\r\n", draft], { type: "text/plain;charset=utf-8" }));
+      const link = document.createElement("a");
+      link.href = file;
+      link.download = spanish ? "consulta-mexico-signature.txt" : "mexico-signature-enquiry.txt";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(file), 1000);
+      help.textContent = spanish ? "Borrador descargado." : "Draft downloaded.";
+    });
+    form.querySelector<HTMLButtonElement>('[type="submit"]')!.disabled = false;
+  }
+</script>

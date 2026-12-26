@@ -1,0 +1,926 @@
+{
+  "files": {
+    "aeropuerto": {
+      "alt": {
+        "es": "Terminal de aeropuerto con pasajeros y equipaje",
+        "en": "Airport terminal with passengers and luggage"
+      },
+      "author": "Briana Tozour",
+      "source": "https://unsplash.com/photos/people-walking-through-sunlit-airport-terminal-rUXh5USKfUQ",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "aeropuerto",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1532968899863-5b52ef155913",
+      "thumbnail": "/catalogo-fotos/aeropuerto-thumbnail.webp",
+      "preview": "/catalogo-fotos/aeropuerto-preview.webp",
+      "high": "/catalogo-fotos/aeropuerto-high.webp"
+    },
+    "ejecutivo": {
+      "alt": {
+        "es": "Sedán para traslados privados",
+        "en": "Sedan for private transfers"
+      },
+      "author": "Holiday Extras",
+      "source": "https://unsplash.com/photos/silver-sedan-parked-in-front-of-a-modern-building-XudoiT-Pt34",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ejecutivo",
+      "width": 4096,
+      "height": 2732,
+      "original": "https://images.unsplash.com/photo-1773063250524-38ac5eebd3c5",
+      "thumbnail": "/catalogo-fotos/ejecutivo-thumbnail.webp",
+      "preview": "/catalogo-fotos/ejecutivo-preview.webp",
+      "high": "/catalogo-fotos/ejecutivo-high.webp"
+    },
+    "autocar": {
+      "alt": {
+        "es": "Autocar de pasajeros estacionado",
+        "en": "Parked passenger coach"
+      },
+      "author": "Hobi industri",
+      "source": "https://unsplash.com/photos/yellow-bus-eGA5dZG4sCw",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "autocar",
+      "width": 4096,
+      "height": 2730,
+      "original": "https://images.unsplash.com/photo-1557223563-8db8e5e7d90b",
+      "thumbnail": "/catalogo-fotos/autocar-thumbnail.webp",
+      "preview": "/catalogo-fotos/autocar-preview.webp",
+      "high": "/catalogo-fotos/autocar-high.webp"
+    },
+    "circuito": {
+      "alt": {
+        "es": "Minibús de pasajeros junto a la vía",
+        "en": "Passenger minibus by the roadside"
+      },
+      "author": "Dave Kim",
+      "source": "https://unsplash.com/photos/white-volkswagen-t-2-on-road-FRZeKEG2CqU",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "circuito",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1594507448144-9b75ecb7533c",
+      "thumbnail": "/catalogo-fotos/circuito-thumbnail.webp",
+      "preview": "/catalogo-fotos/circuito-preview.webp",
+      "high": "/catalogo-fotos/circuito-high.webp"
+    },
+    "movilidad": {
+      "alt": {
+        "es": "Vehículo adaptado con rampa de acceso",
+        "en": "Adapted vehicle with a wheelchair ramp"
+      },
+      "author": "LOGAN WEAVER | @LGNWVR",
+      "source": "https://unsplash.com/photos/man-in-black-jacket-driving-car-xjYrvhxAljQ",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "movilidad",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1607020046085-e77f61c18f20",
+      "thumbnail": "/catalogo-fotos/movilidad-thumbnail.webp",
+      "preview": "/catalogo-fotos/movilidad-preview.webp",
+      "high": "/catalogo-fotos/movilidad-high.webp"
+    },
+    "retiro": {
+      "alt": {
+        "es": "Grupo conversando en un espacio de trabajo abierto",
+        "en": "Group talking in an open-air work space"
+      },
+      "author": "Abhayaranya Yoga Ashram",
+      "source": "https://unsplash.com/photos/group-of-people-relaxing-on-a-porch-SOg1Z354Dic",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "retiro",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1758797316165-986ec92e7ad2",
+      "thumbnail": "/catalogo-fotos/retiro-thumbnail.webp",
+      "preview": "/catalogo-fotos/retiro-preview.webp",
+      "high": "/catalogo-fotos/retiro-high.webp"
+    },
+    "incentivo": {
+      "alt": {
+        "es": "Embarcación y bañistas en aguas turquesa",
+        "en": "Boat and swimmers in turquoise waters"
+      },
+      "author": "Fernando Jorge",
+      "source": "https://unsplash.com/photos/birds-eye-photography-of-people-near-white-boat-948Dftugtxo",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "incentivo",
+      "width": 4056,
+      "height": 3040,
+      "original": "https://images.unsplash.com/photo-1560424730-ec1c186a7573",
+      "thumbnail": "/catalogo-fotos/incentivo-thumbnail.webp",
+      "preview": "/catalogo-fotos/incentivo-preview.webp",
+      "high": "/catalogo-fotos/incentivo-high.webp"
+    },
+    "equipo": {
+      "alt": {
+        "es": "Grupo en una dinámica al aire libre",
+        "en": "Group taking part in an outdoor activity"
+      },
+      "author": "Pierre Vaucher",
+      "source": "https://unsplash.com/photos/children-playing-tug-of-war-in-a-grassy-field-LazgZx2HvB0",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "equipo",
+      "width": 4080,
+      "height": 3060,
+      "original": "https://images.unsplash.com/photo-1776243773206-a29b683c97fb",
+      "thumbnail": "/catalogo-fotos/equipo-thumbnail.webp",
+      "preview": "/catalogo-fotos/equipo-preview.webp",
+      "high": "/catalogo-fotos/equipo-high.webp"
+    },
+    "lanzamiento": {
+      "alt": {
+        "es": "Presentación en pantalla ante un auditorio",
+        "en": "Screen presentation in an auditorium"
+      },
+      "author": "Teemu Paananen",
+      "source": "https://unsplash.com/photos/person-discussing-while-standing-in-front-of-a-large-screen-in-front-of-people-inside-dim-lighted-room-bzdhc5b3Bxs",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "lanzamiento",
+      "width": 3000,
+      "height": 2143,
+      "original": "https://images.unsplash.com/photo-1505373877841-8d25f7d46678",
+      "thumbnail": "/catalogo-fotos/lanzamiento-thumbnail.webp",
+      "preview": "/catalogo-fotos/lanzamiento-preview.webp",
+      "high": "/catalogo-fotos/lanzamiento-high.webp"
+    },
+    "sede": {
+      "alt": {
+        "es": "Salón con mesas montadas para un evento",
+        "en": "Hall set with tables for an event"
+      },
+      "author": "Sebastian Frederik Jacobsen",
+      "source": "https://unsplash.com/photos/a-long-ornate-hallway-with-high-ceilings-and-sunlight-patterns-xJbcVh2Og1c",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "sede",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1779721366399-b3fb781a9c72",
+      "thumbnail": "/catalogo-fotos/sede-thumbnail.webp",
+      "preview": "/catalogo-fotos/sede-preview.webp",
+      "high": "/catalogo-fotos/sede-high.webp"
+    },
+    "av": {
+      "alt": {
+        "es": "Consola iluminada de mezcla de audio",
+        "en": "Illuminated audio mixing desk"
+      },
+      "author": "Ayanangshu Biswas",
+      "source": "https://unsplash.com/photos/a-professional-audio-mixing-console-with-blue-lighting-fYheZxcB3nM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "av",
+      "width": 4096,
+      "height": 3072,
+      "original": "https://images.unsplash.com/photo-1762952805560-130ccc74c3fa",
+      "thumbnail": "/catalogo-fotos/av-thumbnail.webp",
+      "preview": "/catalogo-fotos/av-preview.webp",
+      "high": "/catalogo-fotos/av-high.webp"
+    },
+    "escenario": {
+      "alt": {
+        "es": "Escenario con iluminación y proyecciones",
+        "en": "Stage with lighting and projections"
+      },
+      "author": "David von Diemar",
+      "source": "https://unsplash.com/photos/purple-orange-and-blue-lights-0BZcsD8UVmM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "escenario",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1599739291060-4578e77dac5d",
+      "thumbnail": "/catalogo-fotos/escenario-thumbnail.webp",
+      "preview": "/catalogo-fotos/escenario-preview.webp",
+      "high": "/catalogo-fotos/escenario-high.webp"
+    },
+    "hibrido": {
+      "alt": {
+        "es": "Cámara que registra una presentación",
+        "en": "Camera filming a presentation"
+      },
+      "author": "Jesus Loves Austin",
+      "source": "https://unsplash.com/photos/video-camera-recording-musical-performance-0O0gux4OZX4",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "hibrido",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1594394489098-74ac04c0fc2e",
+      "thumbnail": "/catalogo-fotos/hibrido-thumbnail.webp",
+      "preview": "/catalogo-fotos/hibrido-preview.webp",
+      "high": "/catalogo-fotos/hibrido-high.webp"
+    },
+    "registro": {
+      "alt": {
+        "es": "Credencial colgada de un cordón",
+        "en": "Lanyard and event badge"
+      },
+      "author": "Jelly Marketing",
+      "source": "https://unsplash.com/photos/person-in-navy-shirt-with-badge-Eot2s-vadG0",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "registro",
+      "width": 2731,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1783120947325-56ae2d32b98e",
+      "thumbnail": "/catalogo-fotos/registro-thumbnail.webp",
+      "preview": "/catalogo-fotos/registro-preview.webp",
+      "high": "/catalogo-fotos/registro-high.webp"
+    },
+    "memoria": {
+      "alt": {
+        "es": "Fotógrafo ajustando una cámara profesional",
+        "en": "Photographer adjusting a professional camera"
+      },
+      "author": "Zoe",
+      "source": "https://unsplash.com/photos/person-holding-black-canon-dslr-camera-A-OGHtfm0Vo",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "memoria",
+      "width": 2307,
+      "height": 3411,
+      "original": "https://images.unsplash.com/photo-1609607847926-da4702f01fef",
+      "thumbnail": "/catalogo-fotos/memoria-thumbnail.webp",
+      "preview": "/catalogo-fotos/memoria-preview.webp",
+      "high": "/catalogo-fotos/memoria-high.webp"
+    },
+    "habitaciones": {
+      "alt": {
+        "es": "Habitación de hotel con dos camas y amplios ventanales",
+        "en": "Twin hotel room with large windows"
+      },
+      "author": "Tran Vinh",
+      "source": "https://unsplash.com/photos/modern-hotel-room-with-two-beds-and-large-windows-pe1xVjJJlE4",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "habitaciones",
+      "width": 4000,
+      "height": 2667,
+      "original": "https://images.unsplash.com/photo-1776500587913-6e55907a738e",
+      "thumbnail": "/catalogo-fotos/habitaciones-thumbnail.webp",
+      "preview": "/catalogo-fotos/habitaciones-preview.webp",
+      "high": "/catalogo-fotos/habitaciones-high.webp"
+    },
+    "recepcion": {
+      "alt": {
+        "es": "Mostrador de recepción con personal de atención",
+        "en": "Staffed reception desk"
+      },
+      "author": "Zoshua Colah",
+      "source": "https://unsplash.com/photos/a-woman-is-standing-at-the-front-desk-of-a-restaurant-wOkEwfChQqM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "recepcion",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1724230758718-406bab979e67",
+      "thumbnail": "/catalogo-fotos/recepcion-thumbnail.webp",
+      "preview": "/catalogo-fotos/recepcion-preview.webp",
+      "high": "/catalogo-fotos/recepcion-high.webp"
+    },
+    "concierge": {
+      "alt": {
+        "es": "Mostrador de atención en un vestíbulo",
+        "en": "Guest service desk in a lobby"
+      },
+      "author": "Andreas Conrad (FontRowSociety_net)",
+      "source": "https://unsplash.com/photos/reception-desk-in-bright-hotel-lobby-taY1fKQw2qo",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "concierge",
+      "width": 4096,
+      "height": 2730,
+      "original": "https://images.unsplash.com/photo-1797679326526-4105e66c3a60",
+      "thumbnail": "/catalogo-fotos/concierge-thumbnail.webp",
+      "preview": "/catalogo-fotos/concierge-preview.webp",
+      "high": "/catalogo-fotos/concierge-high.webp"
+    },
+    "idiomas": {
+      "alt": {
+        "es": "Grupo en una visita guiada de arte",
+        "en": "Group on a guided art visit"
+      },
+      "author": "Jeffrey Zhang",
+      "source": "https://unsplash.com/photos/tourists-observe-ancient-minoan-frescoes-on-a-wall-Xr5Q27cHOfw",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "idiomas",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1762140079778-d67a4a57fbff",
+      "thumbnail": "/catalogo-fotos/idiomas-thumbnail.webp",
+      "preview": "/catalogo-fotos/idiomas-preview.webp",
+      "high": "/catalogo-fotos/idiomas-high.webp"
+    },
+    "chef": {
+      "alt": {
+        "es": "Emplatado de un plato de cocina de autor",
+        "en": "Plating a fine-dining dish"
+      },
+      "author": "Urban Gyllström",
+      "source": "https://unsplash.com/photos/chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "chef",
+      "width": 4096,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1663530761401-15eefb544889",
+      "thumbnail": "/catalogo-fotos/chef-thumbnail.webp",
+      "preview": "/catalogo-fotos/chef-preview.webp",
+      "high": "/catalogo-fotos/chef-high.webp"
+    },
+    "catering": {
+      "alt": {
+        "es": "Mesa de bufé con variedad de platillos",
+        "en": "Buffet table with a variety of dishes"
+      },
+      "author": "Yukiko Kanada",
+      "source": "https://unsplash.com/photos/variety-of-food-displayed-on-a-table-Ou4CQo6jzvU",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "catering",
+      "width": 3598,
+      "height": 2433,
+      "original": "https://images.unsplash.com/photo-1576842546422-60562b9242ae",
+      "thumbnail": "/catalogo-fotos/catering-thumbnail.webp",
+      "preview": "/catalogo-fotos/catering-preview.webp",
+      "high": "/catalogo-fotos/catering-high.webp"
+    },
+    "restaurante": {
+      "alt": {
+        "es": "Mesa privada preparada en un restaurante",
+        "en": "Set private table in a restaurant"
+      },
+      "author": "Max Griss",
+      "source": "https://unsplash.com/photos/a-table-with-plates-and-glasses-on-it-wOvVc0zuynM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "restaurante",
+      "width": 3277,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1669310095420-8cd109dba5cb",
+      "thumbnail": "/catalogo-fotos/restaurante-thumbnail.webp",
+      "preview": "/catalogo-fotos/restaurante-preview.webp",
+      "high": "/catalogo-fotos/restaurante-high.webp"
+    },
+    "pausas": {
+      "alt": {
+        "es": "Taza de café y pan para un servicio de pausa",
+        "en": "Coffee and pastries for a break"
+      },
+      "author": "Jakub Żerdzicki",
+      "source": "https://unsplash.com/photos/a-cup-of-coffee-sits-on-a-table-with-silverware-b5Z_OOZxZ7c",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "pausas",
+      "width": 3000,
+      "height": 2001,
+      "original": "https://images.unsplash.com/photo-1716917817359-d1341943d27b",
+      "thumbnail": "/catalogo-fotos/pausas-thumbnail.webp",
+      "preview": "/catalogo-fotos/pausas-preview.webp",
+      "high": "/catalogo-fotos/pausas-high.webp"
+    },
+    "gala": {
+      "alt": {
+        "es": "Salón clásico preparado para un banquete",
+        "en": "Classical hall set for a banquet"
+      },
+      "author": "Lucas T Photography",
+      "source": "https://unsplash.com/photos/elegant-ballroom-with-long-tables-chandeliers-and-tall-columns-T5v5i67QYGk",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "gala",
+      "width": 4096,
+      "height": 2732,
+      "original": "https://images.unsplash.com/photo-1780542900375-0cf459e38fbb",
+      "thumbnail": "/catalogo-fotos/gala-thumbnail.webp",
+      "preview": "/catalogo-fotos/gala-preview.webp",
+      "high": "/catalogo-fotos/gala-high.webp"
+    },
+    "aniversario": {
+      "alt": {
+        "es": "Grupo reunido en torno a una mesa de celebración",
+        "en": "Group gathered around a celebration table"
+      },
+      "author": "Taylor Heery",
+      "source": "https://unsplash.com/photos/a-group-of-people-sitting-at-a-long-table-KZfUMAgVPCg",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "aniversario",
+      "width": 3072,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1670899460364-ebc917bac09a",
+      "thumbnail": "/catalogo-fotos/aniversario-thumbnail.webp",
+      "preview": "/catalogo-fotos/aniversario-preview.webp",
+      "high": "/catalogo-fotos/aniversario-high.webp"
+    },
+    "ambientacion": {
+      "alt": {
+        "es": "Centro de mesa de flores entre copas",
+        "en": "Floral centrepiece between wine glasses"
+      },
+      "author": "Fantesca Estate & Winery",
+      "source": "https://unsplash.com/photos/red-and-green-flower-bouquet-on-table-t76TZgu1FVM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ambientacion",
+      "width": 2731,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1598284653127-24eb19dd82db",
+      "thumbnail": "/catalogo-fotos/ambientacion-thumbnail.webp",
+      "preview": "/catalogo-fotos/ambientacion-preview.webp",
+      "high": "/catalogo-fotos/ambientacion-high.webp"
+    },
+    "culture": {
+      "alt": {
+        "es": "Arquitectura de la Plaza de la Constitución de Ciudad de México",
+        "en": "Architecture of Plaza de la Constitución in Mexico City"
+      },
+      "author": "Robbie Herrera",
+      "source": "https://unsplash.com/photos/white-green-and-red-flag-near-building-during-daytime-photo-lDjxXumgpT8",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "culture",
+      "width": 2952,
+      "height": 1969,
+      "original": "https://images.unsplash.com/photo-1570663899874-a049e53007d7",
+      "thumbnail": "/catalogo-fotos/culture-thumbnail.webp",
+      "preview": "/catalogo-fotos/culture-preview.webp",
+      "high": "/catalogo-fotos/culture-high.webp"
+    },
+    "nature": {
+      "alt": {
+        "es": "Paisaje montañoso con cactáceas",
+        "en": "Mountain landscape with cacti"
+      },
+      "author": "Andrés Sanz",
+      "source": "https://unsplash.com/photos/saguaro-cacti-and-glowing-desert-mountain-uILhNE1VcwA",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "nature",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1465256410760-10640339c72c",
+      "thumbnail": "/catalogo-fotos/nature-thumbnail.webp",
+      "preview": "/catalogo-fotos/nature-preview.webp",
+      "high": "/catalogo-fotos/nature-high.webp"
+    },
+    "craft": {
+      "alt": {
+        "es": "Piezas de cerámica mexicana exhibidas",
+        "en": "Displayed Mexican ceramics"
+      },
+      "author": "Alba Rebecca",
+      "source": "https://unsplash.com/photos/a-table-topped-with-lots-of-blue-and-white-plates-Y0B-OAQai7g",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "craft",
+      "width": 2731,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1640130960412-e6f91c1681b1",
+      "thumbnail": "/catalogo-fotos/craft-thumbnail.webp",
+      "preview": "/catalogo-fotos/craft-preview.webp",
+      "high": "/catalogo-fotos/craft-high.webp"
+    },
+    "food": {
+      "alt": {
+        "es": "Platillos de cocina mexicana en una mesa",
+        "en": "Mexican dishes on a table"
+      },
+      "author": "Roberto Carlos Román Don",
+      "source": "https://unsplash.com/photos/white-rice-on-brown-ceramic-bowl-TS_g_856-CA",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "food",
+      "width": 4046,
+      "height": 2188,
+      "original": "https://images.unsplash.com/photo-1584208632869-05fa2b2a5934",
+      "thumbnail": "/catalogo-fotos/food-thumbnail.webp",
+      "preview": "/catalogo-fotos/food-preview.webp",
+      "high": "/catalogo-fotos/food-high.webp"
+    },
+    "wildlife": {
+      "alt": {
+        "es": "Pelícano junto al agua",
+        "en": "Pelican by the water"
+      },
+      "author": "Yucel M",
+      "source": "https://unsplash.com/photos/a-pelican-sitting-on-a-net-near-the-ocean-lU8hGGc_738",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "wildlife",
+      "width": 2268,
+      "height": 4032,
+      "original": "https://images.unsplash.com/photo-1709421634075-3adc8ca0a934",
+      "thumbnail": "/catalogo-fotos/wildlife-thumbnail.webp",
+      "preview": "/catalogo-fotos/wildlife-preview.webp",
+      "high": "/catalogo-fotos/wildlife-high.webp"
+    },
+    "photography": {
+      "alt": {
+        "es": "Fotógrafo con trípode al atardecer",
+        "en": "Photographer setting up a tripod at sunset"
+      },
+      "author": "KOBU Agency",
+      "source": "https://unsplash.com/photos/silhouette-photo-of-person-holding-camera-on-tripod-stand-outside-4H67yWXO2-M",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "photography",
+      "width": 4096,
+      "height": 2730,
+      "original": "https://images.unsplash.com/photo-1506434304575-afbb92660c28",
+      "thumbnail": "/catalogo-fotos/photography-thumbnail.webp",
+      "preview": "/catalogo-fotos/photography-preview.webp",
+      "high": "/catalogo-fotos/photography-high.webp"
+    },
+    "ruta": {
+      "alt": {
+        "es": "Vehículo en un camino de Baja California Sur",
+        "en": "Vehicle on a road in Baja California Sur"
+      },
+      "author": "Josh Withers",
+      "source": "https://unsplash.com/photos/a-car-driving-on-a-dirt-road-xcksG4Er16s",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ruta",
+      "width": 4096,
+      "height": 2732,
+      "original": "https://images.unsplash.com/photo-1667670650509-16854bf3c299",
+      "thumbnail": "/catalogo-fotos/ruta-thumbnail.webp",
+      "preview": "/catalogo-fotos/ruta-preview.webp",
+      "high": "/catalogo-fotos/ruta-high.webp"
+    },
+    "carretera-acapulco": {
+      "alt": {
+        "es": "Camino sinuoso visto desde el aire en Acapulco",
+        "en": "A winding road from the air in Acapulco"
+      },
+      "author": "Pablo García Saldaña",
+      "source": "https://unsplash.com/photos/aerial-photography-of-road-nVWzv_k-WfM",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "carretera-acapulco",
+      "width": 3992,
+      "height": 2242,
+      "original": "https://images.unsplash.com/photo-1465925940816-6e99be29ea6b",
+      "thumbnail": "/catalogo-fotos/carretera-acapulco-thumbnail.webp",
+      "preview": "/catalogo-fotos/carretera-acapulco-preview.webp",
+      "high": "/catalogo-fotos/carretera-acapulco-high.webp"
+    },
+    "kino": {
+      "alt": {
+        "es": "Atardecer en Bahía de Kino, Sonora",
+        "en": "Sunset at Bahía de Kino, Sonora"
+      },
+      "author": "Rosa NavarroV",
+      "source": "https://commons.wikimedia.org/wiki/File:Bahia_de_Kino.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "id": "kino",
+      "width": 4096,
+      "height": 2306,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Bahia_de_Kino.JPG",
+      "thumbnail": "/catalogo-fotos/kino-thumbnail.webp",
+      "preview": "/catalogo-fotos/kino-preview.webp",
+      "high": "/catalogo-fotos/kino-high.avif"
+    },
+    "alamos": {
+      "alt": {
+        "es": "Iglesia de Álamos desde el mirador",
+        "en": "Church in Álamos seen from the viewpoint"
+      },
+      "author": "Humberto Enriquez",
+      "source": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Alamos%2C_Sonora.JPG",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "id": "alamos",
+      "width": 4096,
+      "height": 3072,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Iglesia_de_Alamos%2C_Sonora.JPG",
+      "thumbnail": "/catalogo-fotos/alamos-thumbnail.webp",
+      "preview": "/catalogo-fotos/alamos-preview.webp",
+      "high": "/catalogo-fotos/alamos-high.avif"
+    },
+    "pinacate": {
+      "alt": {
+        "es": "Paisaje de El Pinacate y Gran Desierto de Altar",
+        "en": "Landscape of El Pinacate and the Gran Desierto de Altar"
+      },
+      "author": "Comisión Mexicana de Filmaciones",
+      "source": "https://commons.wikimedia.org/wiki/File:Reserva_de_la_Biosfera_El_Pinacate%2C_Sonora_%2822729282699%29.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "id": "pinacate",
+      "width": 4096,
+      "height": 2726,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Reserva_de_la_Biosfera_El_Pinacate%2C_Sonora_%2822729282699%29.jpg",
+      "thumbnail": "/catalogo-fotos/pinacate-thumbnail.webp",
+      "preview": "/catalogo-fotos/pinacate-preview.webp",
+      "high": "/catalogo-fotos/pinacate-high.avif"
+    },
+    "hospedaje": {
+      "alt": {
+        "es": "Patio de hospedaje con alberca y vegetación",
+        "en": "Accommodation courtyard with pool and vegetation"
+      },
+      "author": "Nahima Aparicio",
+      "source": "https://unsplash.com/photos/a-swimming-pool-surrounded-by-trees--sSD8uciRqg",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "hospedaje",
+      "width": 2731,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1666307599559-4d3f50527ecb",
+      "thumbnail": "/catalogo-fotos/hospedaje-thumbnail.webp",
+      "preview": "/catalogo-fotos/hospedaje-preview.webp",
+      "high": "/catalogo-fotos/hospedaje-high.avif"
+    },
+    "lugar-70bf75b4c8": {
+      "alt": {
+        "es": "Fotografía de referencia · Guadalajara",
+        "en": "Reference photograph · Guadalajara"
+      },
+      "author": "Fperezgo",
+      "source": "https://commons.wikimedia.org/wiki/File:Hospicio_caba%C3%B1as.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+      "id": "lugar-70bf75b4c8",
+      "width": 4096,
+      "height": 2720,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hospicio_caba%C3%B1as.JPG",
+      "thumbnail": "/catalogo-fotos/lugar-70bf75b4c8-thumbnail.webp",
+      "preview": "/catalogo-fotos/lugar-70bf75b4c8-preview.webp",
+      "high": "/catalogo-fotos/lugar-70bf75b4c8-high.avif"
+    },
+    "lugar-e7cdc11d5e": {
+      "alt": {
+        "es": "Fotografía de referencia · El Fuerte",
+        "en": "Reference photograph · El Fuerte"
+      },
+      "author": "Hansm",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Fuerte,_Sinaloa,_church_and_plaza,_seen_from_the_fort.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+      "id": "lugar-e7cdc11d5e",
+      "width": 2272,
+      "height": 1704,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/05/El_Fuerte%2C_Sinaloa%2C_church_and_plaza%2C_seen_from_the_fort.JPG",
+      "thumbnail": "/catalogo-fotos/lugar-e7cdc11d5e-thumbnail.webp",
+      "preview": "/catalogo-fotos/lugar-e7cdc11d5e-preview.webp",
+      "high": "/catalogo-fotos/lugar-e7cdc11d5e-high.avif"
+    },
+    "lugar-cea6e81a74": {
+      "alt": {
+        "es": "Fotografía de referencia · Cosalá",
+        "en": "Reference photograph · Cosalá"
+      },
+      "author": "E. Ruvarey",
+      "source": "https://commons.wikimedia.org/wiki/File:Cosala.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+      "id": "lugar-cea6e81a74",
+      "width": 1984,
+      "height": 1205,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/0/08/Cosala.jpg",
+      "thumbnail": "/catalogo-fotos/lugar-cea6e81a74-thumbnail.webp",
+      "preview": "/catalogo-fotos/lugar-cea6e81a74-preview.webp",
+      "high": "/catalogo-fotos/lugar-cea6e81a74-high.avif"
+    },
+    "ciudad-aguascalientes": {
+      "alt": {
+        "es": "Fachada en Aguascalientes",
+        "en": "Façade in Aguascalientes"
+      },
+      "author": "Alex Quezada",
+      "source": "https://unsplash.com/photos/an-old-building-with-many-doors-and-windows-7ftc7QZn81U",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-aguascalientes",
+      "width": 2305,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1673909050664-71e930c95b18",
+      "thumbnail": "/catalogo-fotos/ciudad-aguascalientes-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-aguascalientes-preview.webp",
+      "high": "/catalogo-fotos/ciudad-aguascalientes-high.avif"
+    },
+    "ciudad-baja-california": {
+      "alt": {
+        "es": "Letras de Tijuana en la Avenida Revolución",
+        "en": "Tijuana lettering on Avenida Revolución"
+      },
+      "author": "Gautam Krishnan",
+      "source": "https://unsplash.com/photos/assorted-colored-plastic-bags-on-street-during-daytime-kTpQo7bluY0",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-baja-california",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://images.unsplash.com/photo-1585283580657-668b139b0c03",
+      "thumbnail": "/catalogo-fotos/ciudad-baja-california-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-baja-california-preview.webp",
+      "high": "/catalogo-fotos/ciudad-baja-california-high.avif"
+    },
+    "ciudad-baja-california-sur": {
+      "alt": {
+        "es": "Costa de La Paz en Baja California Sur",
+        "en": "Coast at La Paz, Baja California Sur"
+      },
+      "author": "Abhi Verma",
+      "source": "https://unsplash.com/photos/a-body-of-water-with-mountains-in-the-background-Go4m8m89u1g",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-baja-california-sur",
+      "width": 3444,
+      "height": 1937,
+      "original": "https://images.unsplash.com/photo-1668844524956-3f11b984bfbf",
+      "thumbnail": "/catalogo-fotos/ciudad-baja-california-sur-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-baja-california-sur-preview.webp",
+      "high": "/catalogo-fotos/ciudad-baja-california-sur-high.avif"
+    },
+    "ciudad-campeche": {
+      "alt": {
+        "es": "Calle del centro histórico de Campeche",
+        "en": "Street in the historic centre of Campeche"
+      },
+      "author": "Dominika Hesounová",
+      "source": "https://unsplash.com/photos/people-walking-on-sidewalk-near-houses-during-daytime-XruT7D_iJRE",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-campeche",
+      "width": 2468,
+      "height": 3291,
+      "original": "https://images.unsplash.com/photo-1623843740978-8a18154b8e5b",
+      "thumbnail": "/catalogo-fotos/ciudad-campeche-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-campeche-preview.webp",
+      "high": "/catalogo-fotos/ciudad-campeche-high.avif"
+    },
+    "ciudad-guanajuato": {
+      "alt": {
+        "es": "Vista del centro histórico de Guanajuato",
+        "en": "View of the historic centre of Guanajuato"
+      },
+      "author": "Dennis Schrader",
+      "source": "https://unsplash.com/photos/aerial-photo-of-city-sH85-pkNmoA",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-guanajuato",
+      "width": 4096,
+      "height": 3276,
+      "original": "https://images.unsplash.com/photo-1547995886-6dc09384c6e6",
+      "thumbnail": "/catalogo-fotos/ciudad-guanajuato-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-guanajuato-preview.webp",
+      "high": "/catalogo-fotos/ciudad-guanajuato-high.avif"
+    },
+    "ciudad-hidalgo": {
+      "alt": {
+        "es": "Reloj Monumental y panorámica de Pachuca",
+        "en": "Pachuca’s monumental clock and cityscape"
+      },
+      "author": "Tomas Martinez",
+      "source": "https://unsplash.com/photos/a-large-building-with-a-tower-UI1jUgf_H_o",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-hidalgo",
+      "width": 2780,
+      "height": 2128,
+      "original": "https://images.unsplash.com/photo-1651756534410-170ddf81f358",
+      "thumbnail": "/catalogo-fotos/ciudad-hidalgo-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-hidalgo-preview.webp",
+      "high": "/catalogo-fotos/ciudad-hidalgo-high.avif"
+    },
+    "ciudad-michoacan": {
+      "alt": {
+        "es": "Calle del centro histórico de Morelia",
+        "en": "Street in Morelia’s historic centre"
+      },
+      "author": "Víctor Ramírez",
+      "source": "https://unsplash.com/photos/people-walking-down-a-cobblestone-street-towards-a-domed-building-9XuimM9GXDg",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-michoacan",
+      "width": 3072,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1765591894519-49d7c51d37e5",
+      "thumbnail": "/catalogo-fotos/ciudad-michoacan-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-michoacan-preview.webp",
+      "high": "/catalogo-fotos/ciudad-michoacan-high.avif"
+    },
+    "ciudad-nuevo-leon": {
+      "alt": {
+        "es": "Panorama urbano de Monterrey, Nuevo León",
+        "en": "Monterrey skyline, Nuevo León"
+      },
+      "author": "Jesus Herrera",
+      "source": "https://unsplash.com/photos/modern-cityscape-with-skyscrapers-and-mountains-under-a-clear-sky-NNALse8o_uY",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-nuevo-leon",
+      "width": 3000,
+      "height": 2000,
+      "original": "https://images.unsplash.com/photo-1783614221259-107cb8c396be",
+      "thumbnail": "/catalogo-fotos/ciudad-nuevo-leon-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-nuevo-leon-preview.webp",
+      "high": "/catalogo-fotos/ciudad-nuevo-leon-high.avif"
+    },
+    "ciudad-oaxaca": {
+      "alt": {
+        "es": "Calle de Oaxaca de Juárez con montañas al fondo",
+        "en": "Street in Oaxaca de Juárez with mountains in the background"
+      },
+      "author": "Sergio Mena Ferreira",
+      "source": "https://unsplash.com/photos/a-city-street-with-a-lamp-post-and-a-mountain-in-the-background-8KMMnxNV9WY",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-oaxaca",
+      "width": 2733,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1650474690093-bb1cf2507e9f",
+      "thumbnail": "/catalogo-fotos/ciudad-oaxaca-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-oaxaca-preview.webp",
+      "high": "/catalogo-fotos/ciudad-oaxaca-high.avif"
+    },
+    "ciudad-puebla": {
+      "alt": {
+        "es": "Fachadas del centro histórico de Puebla",
+        "en": "Façades in Puebla’s historic centre"
+      },
+      "author": "Jimmy Hu",
+      "source": "https://unsplash.com/photos/a-red-truck-driving-down-a-street-next-to-tall-buildings-Qchxv_BZY1c",
+      "license": "Unsplash License",
+      "licenseURL": "https://unsplash.com/license",
+      "id": "ciudad-puebla",
+      "width": 2731,
+      "height": 4096,
+      "original": "https://images.unsplash.com/photo-1689949606726-6cfae2abfbfa",
+      "thumbnail": "/catalogo-fotos/ciudad-puebla-thumbnail.webp",
+      "preview": "/catalogo-fotos/ciudad-puebla-preview.webp",
+      "high": "/catalogo-fotos/ciudad-puebla-high.avif"
+    },
+    "zacatecas-bufa": {
+      "alt": {
+        "es": "Vista panorámica de Zacatecas desde el cerro de la Bufa",
+        "en": "Panoramic view of Zacatecas from Cerro de la Bufa"
+      },
+      "author": "Deboragreen",
+      "source": "https://commons.wikimedia.org/wiki/File:Zacatecas_Panoramic_View.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "id": "zacatecas-bufa",
+      "width": 4096,
+      "height": 2731,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Zacatecas_Panoramic_View.jpg",
+      "thumbnail": "/catalogo-fotos/zacatecas-bufa-thumbnail.webp",
+      "preview": "/catalogo-fotos/zacatecas-bufa-preview.webp",
+      "high": "/catalogo-fotos/zacatecas-bufa-high.avif"
+    },
+    "merida-plaza": {
+      "alt": {
+        "es": "Plaza principal de Mérida, Yucatán",
+        "en": "Main square in Mérida, Yucatán"
+      },
+      "author": "jpmezzara",
+      "source": "https://commons.wikimedia.org/wiki/File:Plaza_principal_M%C3%A9rida%2C_Yucat%C3%A1n.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "id": "merida-plaza",
+      "width": 4032,
+      "height": 3024,
+      "original": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Plaza_principal_M%C3%A9rida%2C_Yucat%C3%A1n.jpg",
+      "thumbnail": "/catalogo-fotos/merida-plaza-thumbnail.webp",
+      "preview": "/catalogo-fotos/merida-plaza-preview.webp",
+      "high": "/catalogo-fotos/merida-plaza-high.avif"
+    }
+  },
+  "places": {
+    "jalisco/1": "lugar-70bf75b4c8",
+    "sinaloa/3": "lugar-e7cdc11d5e",
+    "sinaloa/8": "lugar-cea6e81a74",
+    "sonora/3": "alamos",
+    "sonora/4": "pinacate",
+    "sonora/5": "kino",
+    "aguascalientes/1": "ciudad-aguascalientes",
+    "baja-california/1": "ciudad-baja-california",
+    "baja-california-sur/1": "ciudad-baja-california-sur",
+    "campeche/1": "ciudad-campeche",
+    "guanajuato/1": "ciudad-guanajuato",
+    "hidalgo/1": "ciudad-hidalgo",
+    "michoacan/1": "ciudad-michoacan",
+    "nuevo-leon/1": "ciudad-nuevo-leon",
+    "oaxaca/1": "ciudad-oaxaca",
+    "puebla/1": "ciudad-puebla",
+    "zacatecas/1": "zacatecas-bufa",
+    "zacatecas/5": "zacatecas-bufa",
+    "yucatan/1": "merida-plaza"
+  }
+}

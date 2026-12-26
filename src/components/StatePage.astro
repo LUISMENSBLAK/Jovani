@@ -1,0 +1,312 @@
+---
+import { categories, offersFor } from "../data/offers";
+import { imagesForOffer } from "../data/offer-photos";
+import "../styles/offer-photos.css";
+import "../styles/state-catalog.css";
+import { regions, states, type State } from "../data/states";
+import { local, path } from "../data/pages";
+import type { Lang } from "../data/company";
+import TerrainStage from "./TerrainStage.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import photos from "../data/photos.json";
+const { lang, state } = Astro.props as { lang: Lang; state: State };
+const t = local(lang);
+const records = offersFor(state).map((offer) => ({...offer, images: imagesForOffer(state, offer)}));
+const photo = photos.find((item) => item.id === state.photo);
+const nearby = states.filter(
+  (item) => item.id !== state.id && item.region === state.region,
+);
+const shortcuts = [
+  { category: "reuniones", photo: "conference", title: t("Eventos corporativos", "Corporate events") },
+  { category: "celebraciones", photo: "event", title: t("Celebraciones privadas", "Private celebrations") },
+  { category: "naturaleza", photo: "cenote", title: t("Experiencias al aire libre", "Outdoor experiences") },
+];
+---
+
+<div data-offer-page data-state={state.id}>
+  <section class="state-hero" data-region={state.region}>
+    <div class="wrap state-hero-layout">
+      <div>
+        <a class="ent-back" href={path(lang, "estados")}>
+          {t("Todos los estados", "All states")}
+        </a>
+        <p class="ent-kicker">{regions[state.region][lang]}</p>
+        <h1>{state.name[lang]}</h1>
+        <p>{state.introduction[lang]}</p>
+        <a class="ent-link" href="#opciones">
+          {t("Ver actividades y servicios", "Browse activities and services")}
+        </a>
+        <div
+          class="state-launches"
+          aria-label={t("Lugares destacados", "Featured places")}
+        >
+          {[state.places[0], state.places[2], state.places[4]].map((place) => (
+            <a data-place-search={place} href="#opciones">
+              {place}
+            </a>
+          ))}
+        </div>
+      </div>
+      <TerrainStage {lang} selected={state.id} />
+    </div>
+  </section>
+  {photo && (
+    <section class="state-window">
+      <figure class="wrap state-window-inner">
+        <div class="state-window-photo">
+          <Photo
+            id={photo.id}
+            alt={photo.alt[lang]}
+            sizes="(max-width: 700px) 100vw, 78vw"
+          />
+        </div>
+        <figcaption>{photo.alt[lang]}</figcaption>
+      </figure>
+    </section>
+  )}
+  <section class="wrap offer-catalog" id="opciones">
+    <header class="ent-section-title">
+      <div>
+        <p class="ent-kicker">
+          {state.name[lang]}
+        </p>
+        <h2>{t("Eventos y experiencias", "Events and experiences")}</h2>
+      </div>
+      <p>
+        {t(
+          "Elige qué quieres organizar y combina actividades, sedes y traslados en una sola cotización.",
+          "Choose what you want to plan and combine activities, venues and transfers in one enquiry.",
+        )}
+      </p>
+    </header>
+    <div class="offer-shortcuts" role="group" aria-label={t("Explorar por tipo de proyecto", "Browse by project type")}>
+      {shortcuts.map(({ category, photo, title }) => (
+        <button type="button" data-offer-shortcut={category} aria-pressed="false" aria-controls="catalog-results">
+          <Photo id={photo} alt="" sizes="(max-width: 700px) 90vw, 29vw" />
+          <span>{title} <Icon name="arrow" /></span>
+        </button>
+      ))}
+    </div>
+    <div class="offer-layout">
+      <div class="offer-results">
+        <div class="offer-filter">
+        <div class="catalog-controls">
+          <label>
+            {t(
+              "Buscar una actividad o servicio",
+              "Search activities or services",
+            )}
+            <input
+              type="search"
+              data-offer-search
+              placeholder={t(
+                "Ej. traslado, cena o congreso",
+                "E.g. shuttle, dinner or congress",
+              )}
+            />
+          </label>
+          <label>
+            {t("Categoría", "Category")}
+            <select data-offer-category>
+              <option value="">
+                {t("Todas las categorías", "All categories")}
+              </option>
+              {Object.entries(categories).map(([id, label]) => (
+                <option value={id}>{label[lang]}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <label class="local-switch">
+          <input type="checkbox" data-local-only />
+          {t(
+            "Solo experiencias vinculadas a la región",
+            "Local experiences only",
+          )}
+        </label>
+        </div>
+        <p class="catalog-status" data-offer-status aria-live="polite"></p>
+        <div class="offer-rows" id="catalog-results">
+          {records.map((offer) => (
+            <article
+              class="offer-card"
+              data-offer={offer.id}
+              data-category={offer.category}
+              data-local={String(offer.local)}
+              data-place={offer.place}
+              data-offer-images={JSON.stringify(offer.images.map((image) => ({ ...image, alt: image.alt[lang] })))}
+              data-search={[
+                offer.title[lang],
+                offer.place,
+                categories[offer.category][lang],
+                offer.detail[lang],
+              ].join(" ")}
+            >
+              <button type="button" class="offer-thumb" data-offer-picture aria-haspopup="dialog"
+                aria-label={t("Ver fotografías de ", "See photographs of ") + offer.title[lang]}>
+                <img src={offer.images[0].thumbnail} alt={offer.images[0].alt[lang]}
+                  loading="lazy" decoding="async" width="480" height="320" />
+              </button>
+              <div class="offer-copy">
+                <span class="offer-category">
+                  {categories[offer.category][lang]}
+                </span>
+                <h3>
+                  <button
+                    type="button"
+                    class="offer-open"
+                    data-offer-open
+                    aria-haspopup="dialog"
+                  >
+                    {offer.title[lang]}
+                  </button>
+                </h3>
+                <p>{offer.detail[lang]}</p>
+              </div>
+              <button
+                class="offer-add"
+                type="button"
+                aria-pressed="false"
+                aria-label={
+                  t("Añadir a mi selección: ", "Add to my selection: ") +
+                  offer.title[lang]
+                }
+                data-pick={state.id + ":" + offer.id}
+                data-title={offer.title[lang]}
+              >
+                <span aria-hidden="true" data-pick-icon>+</span>
+                <span aria-hidden="true" data-pick-label>{t("Añadir", "Add")}</span>
+              </button>
+            </article>
+          ))}
+        </div>
+      </div>
+      <aside
+        class="brief-panel"
+        id="mi-seleccion"
+        aria-labelledby="brief-heading"
+      >
+        <h2 id="brief-heading">{t("Tu proyecto", "Your project")}</h2>
+        <p data-brief-empty>
+          {t(
+            "Añade servicios y actividades para reunirlos en una solicitud.",
+            "Add services and activities to build a single enquiry.",
+          )}
+        </p>
+        <ul data-brief-items></ul>
+        <p data-brief-status class="catalog-status" aria-live="polite"></p>
+        <a
+          class="ent-action"
+          data-brief-next
+          href={path(lang, "disena") + "?state=" + state.id}
+        >
+          {t("Preparar cotización", "Prepare an enquiry")}
+          <Icon />
+        </a>
+        <a class="ent-link" href={path(lang, "estados")}>
+          {t("Buscar en otro estado", "Browse another state")}
+        </a>
+      </aside>
+    </div>
+    <p class="catalog-custom">
+      {t("¿Buscas algo distinto?", "Looking for something else?")}{" "}
+      <a
+        class="ent-link"
+        href={path(lang, "disena") + "?state=" + state.id + "&service=a-medida"}
+      >
+        {t("Describe tu proyecto", "Describe your project")}
+      </a>
+    </p>
+  </section>
+  <dialog
+    class="offer-dialog"
+    data-offer-dialog
+    aria-labelledby="offer-dialog-title"
+  >
+    <div class="offer-sheet">
+      <header class="offer-sheet-header">
+        <div class="offer-heading">
+          <p data-offer-dialog-category></p>
+          <h2 id="offer-dialog-title"></h2>
+        </div>
+        <button
+          type="button"
+          class="offer-sheet-close"
+          data-dialog-close
+          aria-label={t("Cerrar detalle", "Close details")}
+          autofocus
+        >
+          <Icon name="close" size={20} />
+        </button>
+      </header>
+      <figure class="offer-photo-viewer">
+        <div class="offer-photo-frame">
+          <img alt="" data-offer-photo width="960" height="640" />
+          <a data-offer-photo-full class="offer-photo-expand" target="_blank" rel="noopener noreferrer">
+            <Icon name="expand" size={16} />
+            {t("Ampliar foto", "View full size")}
+          </a>
+        </div>
+        <div
+          class="offer-photo-nav"
+          data-offer-photo-nav
+          role="group"
+          aria-label={t("Fotografías de la actividad", "Activity photographs")}
+        ></div>
+        <figcaption class="offer-photo-caption">
+          <span data-offer-photo-description></span>
+          <small>
+            <a data-offer-photo-credit target="_blank" rel="noopener noreferrer"></a>
+            <a data-offer-photo-license target="_blank" rel="noopener noreferrer"></a>
+            <a data-offer-photo-original target="_blank" rel="noopener noreferrer">{t("Archivo de origen", "Source image")}</a>
+            <span>{t("Adaptada a formatos web", "Resized and converted for the web")}</span>
+          </small>
+        </figcaption>
+      </figure>
+      <div class="offer-sheet-body">
+        <p class="offer-sheet-location">
+          <Icon name="pin" size={17} />
+          <span class="sr-only">{t("Punto de referencia", "Reference location")}</span>
+          <span data-offer-dialog-place></span>
+        </p>
+        <p data-offer-dialog-description></p>
+        <p class="offer-sheet-note">
+          {t(
+            "La disponibilidad y los detalles se confirman al preparar la propuesta.",
+            "Availability and details are confirmed when preparing the proposal.",
+          )}
+        </p>
+        <button
+          type="button"
+          class="ent-action"
+          data-dialog-pick
+          aria-pressed="false"
+        >
+          <span data-dialog-pick-icon aria-hidden="true">+</span>
+          <span data-dialog-pick-label></span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+  <a class="brief-dock" href="#mi-seleccion" data-brief-dock hidden>
+    {t("Ver mi selección", "View my selection")} <span></span>
+  </a>
+  <section class="related-states">
+    <div class="wrap">
+      <h2>{t("Más en la región", "More in this region")}</h2>
+      <div>
+        {nearby.map((item) => (
+          <a class="ent-link" href={path(lang, "estados/" + item.id)}>
+            {item.name[lang]}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  import { mountOffers } from "../scripts/catalog-ui";
+  const page = document.querySelector<HTMLElement>("[data-offer-page]");
+  if (page) mountOffers(page);
+</script>

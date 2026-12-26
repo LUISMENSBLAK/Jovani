@@ -1,0 +1,770 @@
+[
+  {
+    "state": "baja-california-sur",
+    "photo": "cabos",
+    "points": [
+      {
+        "id": "los-cabos",
+        "name": "Los Cabos",
+        "longitude": -109.9153,
+        "latitude": 22.8947
+      },
+      {
+        "id": "la-paz",
+        "name": "La Paz",
+        "longitude": -110.31083,
+        "latitude": 24.14222
+      },
+      {
+        "id": "loreto",
+        "name": "Loreto",
+        "longitude": -111.34333,
+        "latitude": 26.01278
+      }
+    ]
+  },
+  {
+    "state": "oaxaca",
+    "photo": "oaxaca",
+    "points": [
+      {
+        "id": "oaxaca",
+        "name": "Oaxaca de Juárez",
+        "longitude": -96.72528,
+        "latitude": 17.06056
+      },
+      {
+        "id": "monte-alban",
+        "name": "Monte Albán",
+        "longitude": -96.76778,
+        "latitude": 17.04389
+      },
+      {
+        "id": "hierve-el-agua",
+        "name": "Hierve el Agua",
+        "longitude": -96.2758,
+        "latitude": 16.8658
+      }
+    ]
+  },
+  {
+    "state": "quintana-roo",
+    "photo": "ruins",
+    "points": [
+      {
+        "id": "tulum",
+        "name": "Tulum",
+        "longitude": -87.42889,
+        "latitude": 20.21472
+      },
+      {
+        "id": "cancun",
+        "name": "Cancún",
+        "longitude": -86.8475,
+        "latitude": 21.16056
+      },
+      {
+        "id": "cozumel",
+        "name": "Cozumel",
+        "longitude": -86.92,
+        "latitude": 20.42
+      }
+    ]
+  },
+  {
+    "state": "aguascalientes",
+    "photo": "ciudad-aguascalientes",
+    "points": [
+      {
+        "id": "aguascalientes",
+        "name": "Aguascalientes",
+        "longitude": -102.296,
+        "latitude": 21.876
+      },
+      {
+        "id": "calvillo",
+        "name": "Calvillo",
+        "longitude": -102.71667,
+        "latitude": 21.85
+      },
+      {
+        "id": "real-de-asientos",
+        "name": "Real de Asientos",
+        "longitude": -102.08333,
+        "latitude": 22.23333
+      }
+    ]
+  },
+  {
+    "state": "baja-california",
+    "photo": "ciudad-baja-california",
+    "points": [
+      {
+        "id": "tijuana",
+        "name": "Tijuana",
+        "longitude": -117.03333,
+        "latitude": 32.525
+      },
+      {
+        "id": "ensenada",
+        "name": "Ensenada",
+        "longitude": -116.60583,
+        "latitude": 31.85778
+      },
+      {
+        "id": "tecate",
+        "name": "Tecate",
+        "longitude": -116.64028,
+        "latitude": 32.57222
+      }
+    ]
+  },
+  {
+    "state": "campeche",
+    "photo": "ciudad-campeche",
+    "points": [
+      {
+        "id": "san-francisco-de-campeche",
+        "name": "San Francisco de Campeche",
+        "longitude": -90.53056,
+        "latitude": 19.85
+      },
+      {
+        "id": "edzna",
+        "name": "Edzná",
+        "longitude": -90.2291,
+        "latitude": 19.5968
+      },
+      {
+        "id": "calakmul",
+        "name": "Calakmul",
+        "longitude": -89.81083,
+        "latitude": 18.10539
+      }
+    ]
+  },
+  {
+    "state": "chiapas",
+    "photo": "atlas:chiapas",
+    "points": [
+      {
+        "id": "palenque",
+        "name": "Palenque",
+        "longitude": -92.04639,
+        "latitude": 17.48417
+      },
+      {
+        "id": "san-cristobal-de-las-casas",
+        "name": "San Cristóbal de las Casas",
+        "longitude": -92.63833,
+        "latitude": 16.73667
+      },
+      {
+        "id": "canon-del-sumidero",
+        "name": "Cañón del Sumidero",
+        "longitude": -93.09389,
+        "latitude": 16.83167
+      }
+    ]
+  },
+  {
+    "state": "chihuahua",
+    "photo": "atlas:chihuahua",
+    "points": [
+      {
+        "id": "barrancas-del-cobre",
+        "name": "Barrancas del Cobre",
+        "longitude": -107.76583,
+        "latitude": 27.51611
+      },
+      {
+        "id": "chihuahua",
+        "name": "Chihuahua",
+        "longitude": -106.07694,
+        "latitude": 28.63694
+      },
+      {
+        "id": "paquime",
+        "name": "Paquimé",
+        "longitude": -107.948,
+        "latitude": 30.3664
+      }
+    ]
+  },
+  {
+    "state": "ciudad-de-mexico",
+    "photo": "cdmx",
+    "points": [
+      {
+        "id": "bellas-artes",
+        "name": "Bellas Artes",
+        "longitude": -99.1414,
+        "latitude": 19.4353
+      },
+      {
+        "id": "chapultepec",
+        "name": "Chapultepec",
+        "longitude": -99.19778,
+        "latitude": 19.41306
+      },
+      {
+        "id": "xochimilco",
+        "name": "Xochimilco",
+        "longitude": -99.1028,
+        "latitude": 19.255
+      }
+    ]
+  },
+  {
+    "state": "coahuila",
+    "photo": "atlas:coahuila",
+    "points": [
+      {
+        "id": "saltillo",
+        "name": "Saltillo",
+        "longitude": -100.99194,
+        "latitude": 25.42306
+      },
+      {
+        "id": "cuatro-cienegas",
+        "name": "Cuatro Ciénegas",
+        "longitude": -102.06639,
+        "latitude": 26.98611
+      },
+      {
+        "id": "parras-de-la-fuente",
+        "name": "Parras de la Fuente",
+        "longitude": -102.17917,
+        "latitude": 25.44028
+      }
+    ]
+  },
+  {
+    "state": "colima",
+    "photo": "atlas:colima",
+    "points": [
+      {
+        "id": "volcan-de-colima",
+        "name": "Volcán de Colima",
+        "longitude": -103.61724,
+        "latitude": 19.51273
+      },
+      {
+        "id": "comala",
+        "name": "Comala",
+        "longitude": -103.76028,
+        "latitude": 19.32083
+      },
+      {
+        "id": "manzanillo",
+        "name": "Manzanillo",
+        "longitude": -104.31583,
+        "latitude": 19.05222
+      }
+    ]
+  },
+  {
+    "state": "durango",
+    "photo": "atlas:durango",
+    "points": [
+      {
+        "id": "victoria-de-durango",
+        "name": "Victoria de Durango",
+        "longitude": -104.6675,
+        "latitude": 24.025
+      },
+      {
+        "id": "nombre-de-dios",
+        "name": "Nombre de Dios",
+        "longitude": -104.23333,
+        "latitude": 23.85
+      },
+      {
+        "id": "mapimi",
+        "name": "Mapimí",
+        "longitude": -103.8469,
+        "latitude": 25.8317
+      }
+    ]
+  },
+  {
+    "state": "guanajuato",
+    "photo": "ciudad-guanajuato",
+    "points": [
+      {
+        "id": "guanajuato",
+        "name": "Guanajuato",
+        "longitude": -101.25667,
+        "latitude": 21.01778
+      },
+      {
+        "id": "san-miguel-de-allende",
+        "name": "San Miguel de Allende",
+        "longitude": -100.74361,
+        "latitude": 20.91417
+      },
+      {
+        "id": "dolores-hidalgo",
+        "name": "Dolores Hidalgo",
+        "longitude": -100.93689,
+        "latitude": 21.15158
+      }
+    ]
+  },
+  {
+    "state": "guerrero",
+    "photo": "atlas:guerrero",
+    "points": [
+      {
+        "id": "acapulco",
+        "name": "Acapulco",
+        "longitude": -99.8825,
+        "latitude": 16.86361
+      },
+      {
+        "id": "taxco",
+        "name": "Taxco",
+        "longitude": -99.605,
+        "latitude": 18.55639
+      },
+      {
+        "id": "zihuatanejo",
+        "name": "Zihuatanejo",
+        "longitude": -101.55111,
+        "latitude": 17.64444
+      }
+    ]
+  },
+  {
+    "state": "hidalgo",
+    "photo": "ciudad-hidalgo",
+    "points": [
+      {
+        "id": "pachuca",
+        "name": "Pachuca",
+        "longitude": -98.75,
+        "latitude": 20.1
+      },
+      {
+        "id": "prismas-basalticos",
+        "name": "Prismas Basálticos",
+        "longitude": -98.5619,
+        "latitude": 20.2345
+      },
+      {
+        "id": "real-del-monte",
+        "name": "Real del Monte",
+        "longitude": -98.67444,
+        "latitude": 20.13889
+      }
+    ]
+  },
+  {
+    "state": "jalisco",
+    "photo": "gdl",
+    "points": [
+      {
+        "id": "guadalajara",
+        "name": "Guadalajara",
+        "longitude": -103.3475,
+        "latitude": 20.67667
+      },
+      {
+        "id": "tequila",
+        "name": "Tequila",
+        "longitude": -103.83667,
+        "latitude": 20.88278
+      },
+      {
+        "id": "puerto-vallarta",
+        "name": "Puerto Vallarta",
+        "longitude": -105.22222,
+        "latitude": 20.64583
+      }
+    ]
+  },
+  {
+    "state": "estado-de-mexico",
+    "photo": "atlas:estado-de-mexico",
+    "points": [
+      {
+        "id": "teotihuacan",
+        "name": "Teotihuacán",
+        "longitude": -98.84389,
+        "latitude": 19.6925
+      },
+      {
+        "id": "valle-de-bravo",
+        "name": "Valle de Bravo",
+        "longitude": -100.13056,
+        "latitude": 19.1925
+      },
+      {
+        "id": "malinalco",
+        "name": "Malinalco",
+        "longitude": -99.49472,
+        "latitude": 18.94833
+      }
+    ]
+  },
+  {
+    "state": "michoacan",
+    "photo": "ciudad-michoacan",
+    "points": [
+      {
+        "id": "morelia",
+        "name": "Morelia",
+        "longitude": -101.18944,
+        "latitude": 19.76833
+      },
+      {
+        "id": "patzcuaro",
+        "name": "Pátzcuaro",
+        "longitude": -101.60972,
+        "latitude": 19.51639
+      },
+      {
+        "id": "paricutin",
+        "name": "Paricutín",
+        "longitude": -102.25111,
+        "latitude": 19.49306
+      }
+    ]
+  },
+  {
+    "state": "morelos",
+    "photo": "atlas:morelos",
+    "points": [
+      {
+        "id": "tepoztlan",
+        "name": "Tepoztlán",
+        "longitude": -99.09972,
+        "latitude": 18.98528
+      },
+      {
+        "id": "cuernavaca",
+        "name": "Cuernavaca",
+        "longitude": -99.23417,
+        "latitude": 18.91861
+      },
+      {
+        "id": "xochicalco",
+        "name": "Xochicalco",
+        "longitude": -99.29592,
+        "latitude": 18.80389
+      }
+    ]
+  },
+  {
+    "state": "nayarit",
+    "photo": "nayarit",
+    "points": [
+      {
+        "id": "sayulita",
+        "name": "Sayulita",
+        "longitude": -105.44083,
+        "latitude": 20.86944
+      },
+      {
+        "id": "san-blas",
+        "name": "San Blas",
+        "longitude": -105.28556,
+        "latitude": 21.53972
+      },
+      {
+        "id": "santa-maria-del-oro",
+        "name": "Santa María del Oro",
+        "longitude": -104.58723,
+        "latitude": 21.33265
+      }
+    ]
+  },
+  {
+    "state": "nuevo-leon",
+    "photo": "ciudad-nuevo-leon",
+    "points": [
+      {
+        "id": "monterrey",
+        "name": "Monterrey",
+        "longitude": -100.3181,
+        "latitude": 25.6844
+      },
+      {
+        "id": "santiago",
+        "name": "Santiago",
+        "longitude": -100.13333,
+        "latitude": 25.43333
+      },
+      {
+        "id": "garcia",
+        "name": "García",
+        "longitude": -100.58333,
+        "latitude": 25.81667
+      }
+    ]
+  },
+  {
+    "state": "puebla",
+    "photo": "ciudad-puebla",
+    "points": [
+      {
+        "id": "puebla",
+        "name": "Puebla",
+        "longitude": -98.18333,
+        "latitude": 19.03333
+      },
+      {
+        "id": "cholula",
+        "name": "Cholula",
+        "longitude": -98.30194,
+        "latitude": 19.0575
+      },
+      {
+        "id": "cuetzalan",
+        "name": "Cuetzalan",
+        "longitude": -97.51667,
+        "latitude": 20.03333
+      }
+    ]
+  },
+  {
+    "state": "queretaro",
+    "photo": "atlas:queretaro",
+    "points": [
+      {
+        "id": "santiago-de-queretaro",
+        "name": "Santiago de Querétaro",
+        "longitude": -100.39278,
+        "latitude": 20.5875
+      },
+      {
+        "id": "pena-de-bernal",
+        "name": "Peña de Bernal",
+        "longitude": -99.94861,
+        "latitude": 20.74819
+      },
+      {
+        "id": "jalpan-de-serra",
+        "name": "Jalpan de Serra",
+        "longitude": -99.4725,
+        "latitude": 21.21667
+      }
+    ]
+  },
+  {
+    "state": "san-luis-potosi",
+    "photo": "atlas:san-luis-potosi",
+    "points": [
+      {
+        "id": "xilitla",
+        "name": "Xilitla",
+        "longitude": -98.997,
+        "latitude": 21.397
+      },
+      {
+        "id": "san-luis-potosi",
+        "name": "San Luis Potosí",
+        "longitude": -100.978,
+        "latitude": 22.151
+      },
+      {
+        "id": "real-de-catorce",
+        "name": "Real de Catorce",
+        "longitude": -100.8875,
+        "latitude": 23.68972
+      }
+    ]
+  },
+  {
+    "state": "sinaloa",
+    "photo": "lugar-e7cdc11d5e",
+    "points": [
+      {
+        "id": "el-fuerte",
+        "name": "El Fuerte",
+        "longitude": -108.62,
+        "latitude": 26.42139
+      },
+      {
+        "id": "mazatlan",
+        "name": "Mazatlán",
+        "longitude": -106.41667,
+        "latitude": 23.21667
+      },
+      {
+        "id": "cosala",
+        "name": "Cosalá",
+        "longitude": -106.69167,
+        "latitude": 24.4125
+      }
+    ]
+  },
+  {
+    "state": "sonora",
+    "photo": "alamos",
+    "points": [
+      {
+        "id": "alamos",
+        "name": "Álamos",
+        "longitude": -108.94,
+        "latitude": 27.0275
+      },
+      {
+        "id": "hermosillo",
+        "name": "Hermosillo",
+        "longitude": -110.95417,
+        "latitude": 29.09889
+      },
+      {
+        "id": "el-pinacate",
+        "name": "El Pinacate",
+        "longitude": -113.91667,
+        "latitude": 32
+      }
+    ]
+  },
+  {
+    "state": "tabasco",
+    "photo": "atlas:tabasco",
+    "points": [
+      {
+        "id": "villahermosa",
+        "name": "Villahermosa",
+        "longitude": -92.92806,
+        "latitude": 17.98917
+      },
+      {
+        "id": "comalcalco",
+        "name": "Comalcalco",
+        "longitude": -93.20111,
+        "latitude": 18.27944
+      },
+      {
+        "id": "tapijulapa",
+        "name": "Tapijulapa",
+        "longitude": -92.77791,
+        "latitude": 17.46206
+      }
+    ]
+  },
+  {
+    "state": "tamaulipas",
+    "photo": "atlas:tamaulipas",
+    "points": [
+      {
+        "id": "tampico",
+        "name": "Tampico",
+        "longitude": -97.86861,
+        "latitude": 22.25528
+      },
+      {
+        "id": "ciudad-victoria",
+        "name": "Ciudad Victoria",
+        "longitude": -99.14306,
+        "latitude": 23.73889
+      },
+      {
+        "id": "tula",
+        "name": "Tula",
+        "longitude": -99.72,
+        "latitude": 23
+      }
+    ]
+  },
+  {
+    "state": "tlaxcala",
+    "photo": "atlas:tlaxcala",
+    "points": [
+      {
+        "id": "tlaxcala",
+        "name": "Tlaxcala",
+        "longitude": -98.24,
+        "latitude": 19.3125
+      },
+      {
+        "id": "cacaxtla",
+        "name": "Cacaxtla",
+        "longitude": -98.34,
+        "latitude": 19.24313
+      },
+      {
+        "id": "huamantla",
+        "name": "Huamantla",
+        "longitude": -97.92278,
+        "latitude": 19.31333
+      }
+    ]
+  },
+  {
+    "state": "veracruz",
+    "photo": "atlas:veracruz",
+    "points": [
+      {
+        "id": "puerto-de-veracruz",
+        "name": "Puerto de Veracruz",
+        "longitude": -96.15333,
+        "latitude": 19.19028
+      },
+      {
+        "id": "el-tajin",
+        "name": "El Tajín",
+        "longitude": -97.37824,
+        "latitude": 20.44806
+      },
+      {
+        "id": "tlacotalpan",
+        "name": "Tlacotalpan",
+        "longitude": -95.66667,
+        "latitude": 18.61667
+      }
+    ]
+  },
+  {
+    "state": "yucatan",
+    "photo": "merida-plaza",
+    "points": [
+      {
+        "id": "merida",
+        "name": "Mérida",
+        "longitude": -89.62361,
+        "latitude": 20.96722
+      },
+      {
+        "id": "chichen-itza",
+        "name": "Chichén Itzá",
+        "longitude": -88.56861,
+        "latitude": 20.68306
+      },
+      {
+        "id": "valladolid",
+        "name": "Valladolid",
+        "longitude": -88.20167,
+        "latitude": 20.68944
+      }
+    ]
+  },
+  {
+    "state": "zacatecas",
+    "photo": "zacatecas-bufa",
+    "points": [
+      {
+        "id": "zacatecas",
+        "name": "Zacatecas",
+        "longitude": -102.57361,
+        "latitude": 22.77361
+      },
+      {
+        "id": "jerez-de-garcia-salinas",
+        "name": "Jerez de García Salinas",
+        "longitude": -102.99028,
+        "latitude": 22.64806
+      },
+      {
+        "id": "sombrerete",
+        "name": "Sombrerete",
+        "longitude": -103.63972,
+        "latitude": 23.63333
+      }
+    ]
+  }
+]

@@ -1,0 +1,131 @@
+---
+import photos from "../data/photos.json";
+import type { Lang } from "../data/company";
+import { local, path } from "../data/pages";
+import Atlas from "./Atlas.astro";
+import FeaturedServices from "./FeaturedServices.astro";
+import ContactMailbox from "./ContactMailbox.astro";
+import Closing from "./Closing.astro";
+import Icon from "./Icon.astro";
+import "../styles/editorial.css";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = local(lang);
+const url = (id: string) => path(lang, id);
+const city = photos.find((photo) => photo.id === "cdmx")!;
+---
+
+<section class="cover">
+  <div class="cover-scene">
+    <picture>
+      <source
+        type="image/avif"
+        sizes="(max-width: 700px) 100vw, 65vw"
+        srcset="/fotos/cdmx-480.avif 480w, /fotos/cdmx-720.avif 720w, /fotos/cdmx-960.avif 960w, /fotos/cdmx-1440.avif 1440w"
+      />
+      <img
+        class="cover-photo"
+        src="/fotos/cdmx-960.webp"
+        alt={city.alt[lang]}
+        fetchpriority="high"
+        width="960"
+        height="720"
+      />
+    </picture>
+  </div>
+  <div class="cover-inner wrap">
+    <div class="cover-copy">
+      <p class="ent-kicker">
+        {t("Viajes · Eventos · Logística", "Travel · Events · Logistics")}
+      </p>
+      <h1>
+        {t("México,", "Mexico,")}
+        <em>{t("de principio a fin.", "from start to finish.")}</em>
+      </h1>
+      <p class="cover-intro">
+        {t(
+          "Congresos, viajes privados, hospedaje y traslados. Diseña un programa para tu empresa, tu grupo o tus invitados.",
+          "Congresses, private travel, stays and transport. Build a programme for your company, group or guests.",
+        )}
+      </p>
+      <div class="cover-ctas">
+        <a class="ent-action" href={url("disena")}>
+          {t("Cotizar un evento o experiencia", "Plan an event or experience")}
+        </a>
+        <div class="cover-shortcuts">
+          <a class="cover-shortcut" href={url("empresas")}>
+            {t("Soluciones para empresas", "Corporate solutions")}
+            <Icon size={16} />
+          </a>
+          <a class="cover-shortcut" href={url("estados")}>
+            {t("Explorar los 32 estados", "Explore all 32 states")}
+            <Icon size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+    <a class="cover-caption" href={url("estados/ciudad-de-mexico")}>
+      {t(
+        "Palacio de Bellas Artes · Ciudad de México",
+        "Palacio de Bellas Artes · Mexico City",
+      )}
+    </a>
+  </div>
+</section>
+<section class="home-finder">
+  <div class="wrap finder-layout">
+    <div>
+      <h2>
+        {t("Encuentra dónde organizarlo", "Find where to make it happen")}
+      </h2>
+      <p>
+        {t(
+          "Busca un estado, ciudad o lugar de interés.",
+          "Search for a state, city or point of interest.",
+        )}
+      </p>
+    </div>
+    <form action={url("estados")} role="search">
+      <label class="sr-only" for="find-state">
+        {t("Nombre del estado o lugar", "State or place name")}
+      </label>
+      <input
+        id="find-state"
+        name="buscar"
+        type="search"
+        maxlength="100"
+        placeholder={t(
+          "Ej. Jalisco, Valle de Guadalupe",
+          "E.g. Jalisco, Valle de Guadalupe",
+        )}
+      />
+      <button type="submit" class="ent-action">
+        {t("Buscar destino", "Find a destination")}
+      </button>
+    </form>
+  </div>
+</section>
+<FeaturedServices {lang} />
+<section class="opening wrap">
+  <h2>
+    {t("Una propuesta,", "One brief,")}{" "}
+    <em>{t("todo el programa.", "the whole programme.")}</em>
+  </h2>
+  <div>
+    <p>
+      {t(
+        "Empieza con una sede, una ciudad o una idea. Reúne en la misma cotización los traslados, las habitaciones, la producción y las experiencias que quieras combinar.",
+        "Start with a venue, a city or an idea. Bring transfers, rooms, production and the experiences you want into the same enquiry.",
+      )}
+    </p>
+    <a class="editorial-link" href={url("disena")}>
+      {t("Arma tu programa", "Build your programme")}
+    </a>
+  </div>
+</section>
+<Atlas {lang} />
+<Closing {lang} />
+<ContactMailbox {lang} />

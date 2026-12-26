@@ -1,0 +1,47 @@
+---
+import Frame from "../components/Frame.astro";
+import Home from "../components/Home.astro";
+import Interior from "../components/Interior.astro";
+import Planner from "../components/Planner.astro";
+import StateIndex from "../components/StateIndex.astro";
+import StatePage from "../components/StatePage.astro";
+import Corporate from "../components/Corporate.astro";
+import { states } from "../data/states";
+import { pages, path } from "../data/pages";
+import { company, type Lang } from "../data/company";
+export function getStaticPaths() {
+  return company.languages.flatMap((lang) =>
+    pages.map((p) => ({
+      params: {
+        route:
+          path(lang, p.id).split("/").filter(Boolean).join("/") || undefined,
+      },
+      props: { lang, id: p.id },
+    })),
+  );
+}
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props;
+const state = id.startsWith("estados/")
+  ? states.find((item) => id === "estados/" + item.id)
+  : undefined;
+---
+
+<Frame {lang} {id}>
+  {id === "" ? (
+    <Home {lang} />
+  ) : id === "disena" ? (
+    <Planner {lang} />
+  ) : id === "estados" ? (
+    <StateIndex {lang} />
+  ) : state ? (
+    <StatePage {lang} {state} />
+  ) : id === "empresas" ? (
+    <Corporate {lang} />
+  ) : (
+    <Interior {lang} {id} />
+  )}
+</Frame>

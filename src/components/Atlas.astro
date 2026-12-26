@@ -1,0 +1,77 @@
+---
+import { atlasEntries as entries } from "../data/atlas";
+import type { Lang } from "../data/company";
+import { local, path } from "../data/pages";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = local(lang);
+const [first] = entries;
+---
+
+<section class="atlas" id="atlas" aria-labelledby="atlas-heading">
+  <div class="wrap atlas-inner">
+    <div class="atlas-heading">
+      <h2 id="atlas-heading">{t("Atlas de México", "Atlas of Mexico")}</h2>
+      <a class="editorial-link" href={path(lang, "estados")}>
+        {t("Explorar los 32 estados", "Explore all 32 states")}
+      </a>
+    </div>
+    <div class="atlas-layout">
+      <div class="atlas-map">
+        <canvas width="820" height="480" aria-hidden="true"></canvas>
+        <div class="atlas-pins" role="group" aria-label={t("Lugares de interés", "Points of interest")}>
+          {entries.flatMap(({ state, points }) =>
+            points.map((point) => (
+              <button
+                type="button"
+                tabindex={point.id === first.points[0].id ? 0 : -1}
+                aria-label={point.name}
+                aria-controls={"plate-" + state}
+                aria-pressed={point.id === first.points[0].id}
+                data-pin={point.id}
+                data-state={state}
+                data-longitude={point.longitude}
+                data-latitude={point.latitude}
+              >
+                <span>{point.name}</span>
+              </button>
+            )),
+          )}
+        </div>
+      </div>
+      <div class="atlas-plates">
+        {entries.map(({ state, name, points, image }, index) => (
+          <article id={"plate-" + state} class="atlas-plate" data-plate={state} hidden={index !== 0}>
+            <img
+              src={index === 0 ? image.src : undefined}
+              data-src={image.src}
+              alt={image.alt[lang]}
+              width="720"
+              height="540"
+              loading={index === 0 ? "lazy" : undefined}
+              decoding="async"
+            />
+            <div class="atlas-plate-caption">
+              <h3>{points[0].name}</h3>
+              <a class="editorial-link" href={path(lang, "estados/" + state)} aria-label={t("Descubrir ", "Discover ") + name[lang]}>
+                {t("Descubrir", "Discover")}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import { mountAtlas } from "../scripts/atlas";
+  import { mountAtlasGallery } from "../scripts/atlas-gallery";
+  const atlas = document.querySelector<HTMLElement>(".atlas");
+  if (atlas) {
+    mountAtlas(atlas);
+    mountAtlasGallery(atlas);
+  }
+</script>

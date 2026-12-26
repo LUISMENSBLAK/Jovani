@@ -1,0 +1,526 @@
+---
+import { local, path, pages } from "../data/pages";
+import {
+  company,
+  editorialProfile,
+  venues,
+  testimonials,
+  type Lang,
+} from "../data/company";
+import {
+  services,
+  destinations,
+  experiences,
+  eventFormats,
+} from "../data/catalog";
+import photos from "../data/photos.json";
+import { atlasEntries } from "../data/atlas";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import Gallery from "./Gallery.astro";
+import ContactMailbox from "./ContactMailbox.astro";
+import Closing from "./Closing.astro";
+import "../styles/collection.css";
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props,
+  t = local(lang),
+  url = (s: string) => path(lang, s),
+  p = pages.find((x) => x.id === id)!;
+const service = services.find((s) => s.id === id),
+  destination = destinations.find((d) => "destinos/" + d.id === id),
+  exp = experiences.find((e) => "experiencias/" + e.id === id);
+const pic =
+  service?.photo ||
+  destination?.photo ||
+  exp?.photo ||
+  (id === "nosotros" ? "agave" : id === "contacto" ? "shore" : "");
+const query = service
+  ? "?service=" + service.id
+  : destination
+    ? "?destination=" + destination.id
+    : exp
+      ? "?destination=" +
+        exp.destination +
+        "&service=experiencias&experience=" +
+        exp.id
+      : "";
+const label =
+  destination?.state !== destination?.name
+    ? destination?.state
+    : exp?.category[lang];
+const items =
+  id === "eventos"
+    ? [
+        t("Planeación y espacios", "Planning and venues"),
+        t("Mesas, decoración y música", "Dining, styling and music"),
+        t(
+          "Traslados y atención a invitados",
+          "Transfers and guest coordination",
+        ),
+      ]
+    : [];
+---
+
+<section
+  class:list={[
+    "intro wrap",
+    pic && "intro-split",
+    id === "eventos" && "event-cover",
+    id === "servicios" && "collection-intro",
+  ]}
+>
+  <div>
+    <div class="breadcrumb">
+      <a href={url("")}>{t("Inicio", "Home")}</a>
+      <span>/</span>
+      {service || destination || exp ? (
+        <a
+          href={url(
+            service ? "servicios" : destination ? "destinos" : "experiencias",
+          )}
+        >
+          {service
+            ? t("Servicios", "Services")
+            : destination
+              ? t("Destinos", "Destinations")
+              : t("Experiencias", "Experiences")}
+        </a>
+      ) : (
+        p.title[lang]
+      )}
+    </div>
+    {label && <p class="kicker">{label}</p>}
+    <h1>{p.title[lang]}</h1>
+    <p class="lede">{p.desc[lang]}</p>
+    {(service || destination || exp || id === "contacto") && (
+      <a class="editorial-link" href={url("disena") + query}>
+        {t("Preparar mi solicitud", "Plan my enquiry")}
+      </a>
+    )}
+  </div>
+  {pic && (
+    <div class="intro-photo">
+      <Photo
+        id={pic}
+        alt={photos.find((v) => v.id === pic)!.alt[lang]}
+        priority
+      />
+    </div>
+  )}
+</section>
+{(id === "servicios" || id === "destinos") && (
+  <section class="wrap inner-section">
+    {id === "destinos" ? (
+      <>
+        <p class="note">
+          {t(
+            "Destinos de inspiración. La cobertura se confirma al cotizar.",
+            "Destinations for inspiration. Service coverage is confirmed on enquiry.",
+          )}
+        </p>
+        <div class="dest-grid">
+          {destinations
+            .filter((d) => d.active)
+            .map((d) => (
+              <a class="dest-tile" href={url("destinos/" + d.id)}>
+                <Photo
+                  id={d.photo}
+                  alt={photos.find((v) => v.id === d.photo)!.alt[lang]}
+                />
+                <div>
+                  <small>{d.state}</small>
+                  <h3>
+                    {d.id === "ciudad-de-mexico"
+                      ? t(d.name, "Mexico City")
+                      : d.name}
+                  </h3>
+                </div>
+              </a>
+            ))}
+        </div>
+      </>
+    ) : (
+      <div class="service-list">
+        {services.map((s) => (
+          <article class:list={["collection-card", ["experiencias", "eventos"].includes(s.id) && "collection-card-feature"]}>
+            <a class="collection-card-link" href={url(s.id)} aria-labelledby={"collection-" + s.id}>
+              <div class="collection-photo">
+                <Photo
+                  id={s.photo}
+                  alt={photos.find((v) => v.id === s.photo)!.alt[lang]}
+                  sizes="(max-width: 700px) 90vw, (max-width: 1000px) 44vw, 48vw"
+                />
+              </div>
+              <div class="collection-card-copy">
+                <h2 id={"collection-" + s.id}>{s.name[lang]}</h2>
+                <p>{s.items.map((item) => item[lang]).join(" · ")}</p>
+                <span class="collection-card-action" aria-hidden="true">
+                  {t("Ver servicio", "Explore service")} <Icon size={16} />
+                </span>
+              </div>
+            </a>
+          </article>
+        ))}
+      </div>
+    )}
+  </section>
+)}
+{id === "experiencias" && (
+  <section class="wrap inner-section">
+    <p class="kicker line">
+      {t("Itinerarios de inspiración", "Suggested itineraries")}
+    </p>
+    <h2>{t("Rutas para explorar", "Routes to explore")}</h2>
+    <div class="editorial-grid">
+      {experiences
+        .filter((e) =>
+          destinations.some((d) => d.active && d.id === e.destination),
+        )
+        .map((e) => (
+          <article>
+            <a href={url("experiencias/" + e.id)}>
+              <Photo id={e.photo} alt={e.name[lang]} />
+              <small>{e.category[lang]}</small>
+              <h3>{e.name[lang]}</h3>
+            </a>
+            <p>{e.desc[lang]}</p>
+            <a class="ink-link" href={url("experiencias/" + e.id)}>
+              {t("Ver recorrido", "View itinerary")}
+              <Icon />
+            </a>
+          </article>
+        ))}
+    </div>
+  </section>
+)}
+{exp && (
+  <section class="wrap inner-section text-content">
+    <h2>{t("Tu recorrido", "Your itinerary")}</h2>
+    <dl>
+      <dt>{t("Destino", "Destination")}</dt>
+      <dd>
+        <a href={url("destinos/" + exp.destination)}>
+          {destinations.find((d) => d.id === exp.destination)?.name}
+        </a>
+      </dd>
+      <dt>{t("Alcance por confirmar", "Scope to confirm")}</dt>
+      <dd>{exp.included[lang]}</dd>
+      <dt>{t("Opciones adicionales", "Optional additions")}</dt>
+      <dd>{exp.extras[lang]}</dd>
+      {exp.duration && (
+        <>
+          <dt>{t("Duración", "Duration")}</dt>
+          <dd>{exp.duration[lang]}</dd>
+        </>
+      )}
+      {exp.capacity && (
+        <>
+          <dt>{t("Capacidad", "Capacity")}</dt>
+          <dd>{exp.capacity}</dd>
+        </>
+      )}
+    </dl>
+    <p>
+      {t(
+        "Horarios, accesos, duración y servicios se acuerdan al preparar la cotización.",
+        "Timings, admission, duration and services are agreed when preparing the quote.",
+      )}
+    </p>
+  </section>
+)}
+{service && id !== "experiencias" && (
+  <section class="wrap inner-section divided">
+    <div>
+      <p class="kicker line">{t("A tu medida", "Made for you")}</p>
+      <h2>
+        {id === "eventos"
+          ? t("El motivo del encuentro", "The occasion")
+          : t("Elige el enfoque", "Set the direction")}
+      </h2>
+    </div>
+    <div class="topic-list">
+      {(id === "eventos"
+        ? eventFormats.map((e) => e.title)
+        : service.items
+      ).map((v) => (
+        <a
+          href={
+            url("disena") + query + "&interest=" + encodeURIComponent(v[lang])
+          }
+        >
+          <span>
+            {v[lang]}
+            {id === "eventos" && (
+              <small class="event-focus">
+                {eventFormats.find((e) => e.title === v)?.focus[lang]}
+              </small>
+            )}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}
+{id === "eventos" && (
+  <section class="tinted">
+    <div class="wrap divided">
+      <div>
+        <p class="kicker line">
+          {t("Coordinación integral", "Event coordination")}
+        </p>
+        <h2>{t("Antes de abrir las puertas", "Before the doors open")}</h2>
+      </div>
+      <div>
+        {items.map((v, i) => (
+          <details class="faq" open={i === 0}>
+            <summary>
+              {v}
+              <Icon name="down" />
+            </summary>
+            <p>
+              {
+                [
+                  t(
+                    "Define el propósito, el número de asistentes y el tipo de sede. Con esos datos se consulta la disponibilidad del espacio.",
+                    "Establish the purpose, guest count and venue type. These guide the venue enquiry.",
+                  ),
+                  t(
+                    "Comparte referencias de ambiente, restricciones de alimentación y preferencias de entretenimiento.",
+                    "Share your preferred atmosphere, dietary requirements and entertainment ideas.",
+                  ),
+                  t(
+                    "Organiza llegadas, puntos de encuentro y horarios para que tus invitados sepan dónde estar.",
+                    "Coordinate arrivals, meeting points and schedules so guests know where to be.",
+                  ),
+                ][i]
+              }
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+{id === "gastronomia" && (
+  <section class="philosophy">
+    <div class="wrap split">
+      <div class="photo-frame">
+        <Photo
+          id="grill"
+          alt={t(
+            "Corte de carne sobre las brasas",
+            "A cut of meat over the coals",
+          )}
+        />
+      </div>
+      <div>
+        <p class="kicker line">{t("Al fuego", "Over fire")}</p>
+        <h2>
+          {t("Una mesa para", "A table for")}{" "}
+          <em>{t("tu grupo.", "your group.")}</em>
+        </h2>
+        <p>
+          {t(
+            "Define el menú a partir de tus invitados, sus preferencias y el espacio disponible. Comparte las restricciones alimentarias desde la primera consulta.",
+            "Shape the menu around your guests, their tastes and the setting. Share dietary requirements from the first enquiry.",
+          )}
+        </p>
+        {venues
+          .filter((v) => v.authorized)
+          .map((v) => (
+            <p>
+              {v.name} · {v.description[lang]}
+            </p>
+          ))}
+      </div>
+    </div>
+  </section>
+)}
+{destination && (
+  <section class="wrap inner-section">
+    <div class="divided">
+      <div>
+        <p class="kicker line">{destination.region[lang]}</p>
+        <h2>{t("Ideas para tu estancia", "Ideas for your stay")}</h2>
+      </div>
+      <div class="topic-list">
+        {destination.related.map((k) => (
+          <a href={url(k)}>{services.find((s) => s.id === k)?.name[lang]}</a>
+        ))}
+      </div>
+    </div>
+    <h2 class="gallery-heading">
+      {t("El destino en imágenes", "The destination in pictures")}
+    </h2>
+    <Gallery {lang} ids={destination.gallery} filters={false} />
+    <p class="note">
+      {t(
+        "Selección de inspiración. La disponibilidad se confirma con los proveedores.",
+        "A selection for inspiration. Availability is confirmed with providers.",
+      )}
+    </p>
+  </section>
+)}
+{id === "galeria" && (
+  <section class="wrap inner-section">
+    <Gallery {lang} />
+  </section>
+)}
+{id === "nosotros" && (
+  <section class="wrap inner-section divided">
+    <div>
+      <p class="kicker line">{t("Cómo trabajamos", "Our approach")}</p>
+      <h2>{t("Primero, escuchar.", "Listening comes first.")}</h2>
+    </div>
+    <div class="essays">
+      {[
+        [
+          t("El punto de partida", "The starting point"),
+          t(
+            "¿Quién viaja y qué los reúne? Una escapada familiar y un incentivo de empresa necesitan tiempos, espacios y cuidados diferentes.",
+            "Who is travelling and what brings them together? A family escape and a company incentive need different rhythms, settings and care.",
+          ),
+        ],
+        [
+          t("Dar forma al recorrido", "Shaping the itinerary"),
+          t(
+            "Conectamos las ideas en un orden natural. Dejamos margen para los traslados, una conversación que se alarga o una tarde libre.",
+            "We arrange ideas in a natural sequence, leaving room for transfers, a conversation that runs late or an afternoon to yourself.",
+          ),
+        ],
+        [
+          t("Acordar los detalles", "Agreeing the details"),
+          t(
+            "La propuesta define los servicios solicitados y las consultas pendientes con cada proveedor antes de confirmar el programa.",
+            "The proposal sets out the services requested and the questions to resolve with each provider before confirming the programme.",
+          ),
+        ],
+      ].map(([h, v]) => (
+        <article>
+          <h3>{h}</h3>
+          <p>{v}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+)}
+{id === "nosotros" &&
+  (editorialProfile.mission ||
+    editorialProfile.vision ||
+    editorialProfile.values.length > 0 ||
+    editorialProfile.team.some((p) => p.authorized)) && (
+    <section class="wrap inner-section text-content">
+      {editorialProfile.mission && (
+        <>
+          <h2>{t("Misión", "Mission")}</h2>
+          <p>{editorialProfile.mission[lang]}</p>
+        </>
+      )}
+      {editorialProfile.vision && (
+        <>
+          <h2>{t("Visión", "Vision")}</h2>
+          <p>{editorialProfile.vision[lang]}</p>
+        </>
+      )}
+      {editorialProfile.values.length > 0 && (
+        <>
+          <h2>{t("Valores", "Values")}</h2>
+          <ul>
+            {editorialProfile.values.map((v) => (
+              <li>{v[lang]}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {editorialProfile.team
+        .filter((p) => p.authorized)
+        .map((p) => (
+          <p>
+            {p.name} · {p.role[lang]}
+          </p>
+        ))}
+    </section>
+  )}
+{id === "contacto" && <ContactMailbox {lang} />}
+{id === "contacto" && Object.entries(company.mailboxes).some(([key, value]) => key !== "info" && value) && (
+  <section class="wrap inner-section text-content">
+    <h2>{t("Otros correos de atención", "Other contact emails")}</h2>
+    {Object.entries(company.mailboxes)
+      .filter(([key, value]) => key !== "info" && value)
+      .map(([key, value]) => <p><a href={"mailto:" + value}>{key} · {value}</a></p>)}
+  </section>
+)}
+{id === "testimonios" && (
+  <div class="wrap inner-section text-content">
+    {testimonials.some((v) => v.authorized) ? (
+      testimonials
+        .filter((v) => v.authorized)
+        .map((v) => (
+          <blockquote>
+            {v.quote[lang]}
+            <cite>
+              {v.name} · {v.destination}
+            </cite>
+          </blockquote>
+        ))
+    ) : (
+      <p>
+        {t(
+          "La propuesta de demostración está pendiente de recibir testimonios autorizados.",
+          "This demonstration is awaiting authorised guest feedback.",
+        )}
+      </p>
+    )}
+  </div>
+)}
+{id === "legal" && (
+  <section class="wrap inner-section text-content">
+    <h2>{t("Alcance de la propuesta", "About this proposal")}</h2>
+    <p>
+      {t(
+        "El nombre y la identidad son provisionales. Las imágenes ilustran posibilidades de viaje. La cobertura, los proveedores y los servicios requieren confirmación comercial.",
+        "The name and identity are provisional. Photographs illustrate travel ideas. Coverage, providers and services require commercial confirmation.",
+      )}
+    </p>
+    <h2 id="privacidad">
+      {t("Privacidad en la demostración", "Privacy in this demonstration")}
+    </h2>
+    <p>
+      {t(
+        "El cotizador y el buzón preparan un borrador en tu aplicación de correo para que lo revises y lo envíes. El cotizador también permite descargar el borrador. El aviso legal definitivo requiere los datos del responsable y revisión antes de la publicación comercial.",
+        "The enquiry and contact forms open a draft in your email app so you can review and send it. You can also download the enquiry draft. The final privacy notice requires the controller’s details and review before commercial publication.",
+      )}
+    </p>
+    <h2>{t("Créditos fotográficos", "Photography credits")}</h2>
+    <p>
+      {t(
+        "Fotografías de referencia de Unsplash, adaptadas a WebP y recortadas para cada composición.",
+        "Reference photographs from Unsplash, converted to WebP and cropped for each layout.",
+      )}{" "}
+      <a href="https://unsplash.com/license">Unsplash License</a>.
+    </p>
+    <ul>
+      {photos.map((v) => (
+        <li>
+          <a href={v.source}>{v.alt[lang]}</a> · {v.author}
+        </li>
+      ))}
+    </ul>
+    <h2 id="creditos-atlas">{t("Fotografías del Atlas", "Atlas photography")}</h2>
+    <p>{t("Imágenes adaptadas para la web.", "Images adapted for the web.")}</p>
+    <ul>
+      {atlasEntries.map(({ image }) => (
+        <li>
+          <a href={image.source}>{image.alt[lang]}</a> · {image.author} ·{" "}
+          <a href={image.licenseURL}>{image.license}</a>
+        </li>
+      ))}
+    </ul>
+    <h2>{t("Tipografía", "Typography")}</h2>
+    <p>Barlow Condensed · Instrument Sans · SIL Open Font License 1.1.</p>
+  </section>
+)}
+{!["legal", "contacto", "testimonios"].includes(id) && <Closing {lang} />}

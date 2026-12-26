@@ -1,0 +1,664 @@
+[
+  {
+    "id": "ruins2",
+    "category": "destinos",
+    "alt": {
+      "es": "Palmeras sobre la costa de Tulum",
+      "en": "Palm trees above the coast of Tulum"
+    },
+    "section": "Portada, Tulum",
+    "files": [
+      "/fotos/ruins2-480.webp",
+      "/fotos/ruins2-960.webp",
+      "/fotos/ruins2-1920.webp",
+      "/fotos/ruins2-wide.avif",
+      "/fotos/ruins2-mid.avif",
+      "/fotos/ruins2-mobile.avif",
+      "/fotos/ruins2-small.avif",
+      "/fotos/ruins2-480.avif",
+      "/fotos/ruins2-720.avif",
+      "/fotos/ruins2-960.avif",
+      "/fotos/ruins2-1440.avif"
+    ],
+    "author": "Darren Lawrence",
+    "source": "https://unsplash.com/photos/green-palm-tree-near-body-of-water-during-daytime-K4BsLPTjKJA",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "agave",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Surcos de agave en Tequila",
+      "en": "Rows of agave in Tequila"
+    },
+    "section": "Portada, Guadalajara",
+    "files": [
+      "/fotos/agave-480.webp",
+      "/fotos/agave-960.webp",
+      "/fotos/agave-1920.webp",
+      "/fotos/agave-wide.avif",
+      "/fotos/agave-mid.avif",
+      "/fotos/agave-mobile.avif",
+      "/fotos/agave-small.avif",
+      "/fotos/agave-480.avif",
+      "/fotos/agave-720.avif",
+      "/fotos/agave-960.avif",
+      "/fotos/agave-1440.avif"
+    ],
+    "author": "Dylan Freedom",
+    "source": "https://unsplash.com/photos/a-field-of-pineapples-with-mountains-in-the-background-dkcopnqR64Y",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "cabos",
+    "category": "destinos",
+    "alt": {
+      "es": "El Arco de Cabo San Lucas",
+      "en": "The arch at Cabo San Lucas"
+    },
+    "section": "Portada, Los Cabos",
+    "files": [
+      "/fotos/cabos-480.webp",
+      "/fotos/cabos-960.webp",
+      "/fotos/cabos-1920.webp",
+      "/fotos/cabos-wide.avif",
+      "/fotos/cabos-mid.avif",
+      "/fotos/cabos-mobile.avif",
+      "/fotos/cabos-small.avif",
+      "/fotos/cabos-480.avif",
+      "/fotos/cabos-720.avif",
+      "/fotos/cabos-960.avif",
+      "/fotos/cabos-1440.avif"
+    ],
+    "author": "Vania Medina",
+    "source": "https://unsplash.com/photos/brown-rock-formation-on-sea-during-daytime-N6MQuEBohZA",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "ruins",
+    "category": "experiencias",
+    "alt": {
+      "es": "Vestigios de piedra junto al Caribe",
+      "en": "Stone ruins on the Caribbean coast"
+    },
+    "section": "Experiencias, Tulum",
+    "files": [
+      "/fotos/ruins-480.webp",
+      "/fotos/ruins-960.webp",
+      "/fotos/ruins-1920.webp",
+      "/fotos/ruins-480.avif",
+      "/fotos/ruins-720.avif",
+      "/fotos/ruins-960.avif",
+      "/fotos/ruins-1440.avif"
+    ],
+    "author": "Vince Russell",
+    "source": "https://unsplash.com/photos/gray-rock-formation-near-body-of-water-during-daytime-z_b5fhL2wyc",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "oaxaca",
+    "category": "destinos",
+    "alt": {
+      "es": "Plaza y cúpulas en el centro de Oaxaca",
+      "en": "A square and domes in central Oaxaca"
+    },
+    "section": "Oaxaca",
+    "files": [
+      "/fotos/oaxaca-480.webp",
+      "/fotos/oaxaca-960.webp",
+      "/fotos/oaxaca-1920.webp",
+      "/fotos/oaxaca-480.avif",
+      "/fotos/oaxaca-720.avif",
+      "/fotos/oaxaca-960.avif",
+      "/fotos/oaxaca-1440.avif"
+    ],
+    "author": "ryan doyle",
+    "source": "https://unsplash.com/photos/a-large-building-with-a-dome-and-a-courtyard-with-people-walking-around-kO-USq1pmR4",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "oaxaca-street",
+    "category": "experiencias",
+    "alt": {
+      "es": "Arquitectura de cantera en Oaxaca",
+      "en": "Stone architecture in Oaxaca"
+    },
+    "section": "Filosofía, Oaxaca a pie",
+    "files": [
+      "/fotos/oaxaca-street-480.webp",
+      "/fotos/oaxaca-street-960.webp",
+      "/fotos/oaxaca-street-1920.webp",
+      "/fotos/oaxaca-street-480.avif",
+      "/fotos/oaxaca-street-720.avif",
+      "/fotos/oaxaca-street-960.avif",
+      "/fotos/oaxaca-street-1440.avif"
+    ],
+    "author": "Alex Gutiérrez",
+    "source": "https://unsplash.com/photos/brown-concrete-building-under-blue-sky-and-white-clouds-during-daytime-JkBgLdYVQXE",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "cancun",
+    "category": "destinos",
+    "alt": {
+      "es": "Vista aérea de la costa de Cancún",
+      "en": "An aerial view of the Cancún coast"
+    },
+    "section": "Cancún",
+    "files": [
+      "/fotos/cancun-480.webp",
+      "/fotos/cancun-960.webp",
+      "/fotos/cancun-1920.webp",
+      "/fotos/cancun-480.avif",
+      "/fotos/cancun-720.avif",
+      "/fotos/cancun-960.avif",
+      "/fotos/cancun-1440.avif"
+    ],
+    "author": "Fernando Garcia",
+    "source": "https://unsplash.com/photos/aerial-view-of-people-on-beach-during-daytime-3pWyOGD4Q_I",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "vallarta",
+    "category": "destinos",
+    "alt": {
+      "es": "Tejados y parroquia en Puerto Vallarta",
+      "en": "Rooftops and parish church in Puerto Vallarta"
+    },
+    "section": "Puerto Vallarta",
+    "files": [
+      "/fotos/vallarta-480.webp",
+      "/fotos/vallarta-960.webp",
+      "/fotos/vallarta-1920.webp",
+      "/fotos/vallarta-480.avif",
+      "/fotos/vallarta-720.avif",
+      "/fotos/vallarta-960.avif",
+      "/fotos/vallarta-1440.avif"
+    ],
+    "author": "Aliux Saavedra Cantellano",
+    "source": "https://unsplash.com/photos/an-aerial-view-of-a-beach-with-a-city-in-the-background-kE_BoaKJvjQ",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "nayarit",
+    "category": "destinos",
+    "alt": {
+      "es": "Vista sobre las copas de los árboles en Sayulita",
+      "en": "A view across the treetops in Sayulita"
+    },
+    "section": "Riviera Nayarit",
+    "files": [
+      "/fotos/nayarit-480.webp",
+      "/fotos/nayarit-960.webp",
+      "/fotos/nayarit-1920.webp",
+      "/fotos/nayarit-480.avif",
+      "/fotos/nayarit-720.avif",
+      "/fotos/nayarit-960.avif",
+      "/fotos/nayarit-1440.avif"
+    ],
+    "author": "Kevin Noble",
+    "source": "https://unsplash.com/photos/inground-pool-beside-tree--mxnl4ylvkI",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "cdmx",
+    "category": "destinos",
+    "alt": {
+      "es": "Cúpula del Palacio de Bellas Artes",
+      "en": "The dome of the Palacio de Bellas Artes"
+    },
+    "section": "Ciudad de México",
+    "files": [
+      "/fotos/cdmx-480.webp",
+      "/fotos/cdmx-960.webp",
+      "/fotos/cdmx-1920.webp",
+      "/fotos/cdmx-480.avif",
+      "/fotos/cdmx-720.avif",
+      "/fotos/cdmx-960.avif",
+      "/fotos/cdmx-1440.avif"
+    ],
+    "author": "Carlos Aguilar",
+    "source": "https://unsplash.com/photos/aerial-photo-of-dome-building-under-blue-sky-at-daytime-oGRrpBX2ER4",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "gdl",
+    "category": "destinos",
+    "alt": {
+      "es": "Plaza y fuentes en Guadalajara",
+      "en": "A square and fountains in Guadalajara"
+    },
+    "section": "Guadalajara",
+    "files": [
+      "/fotos/gdl-480.webp",
+      "/fotos/gdl-960.webp",
+      "/fotos/gdl-1920.webp",
+      "/fotos/gdl-480.avif",
+      "/fotos/gdl-720.avif",
+      "/fotos/gdl-960.avif",
+      "/fotos/gdl-1440.avif"
+    ],
+    "author": "Sergio Rodríguez",
+    "source": "https://unsplash.com/photos/a-city-square-with-a-fountain-in-the-middle-of-it-2EOHVbvum9w",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "allende",
+    "category": "destinos",
+    "alt": {
+      "es": "Torres de cantera sobre San Miguel de Allende",
+      "en": "Stone towers above San Miguel de Allende"
+    },
+    "section": "San Miguel de Allende",
+    "files": [
+      "/fotos/allende-480.webp",
+      "/fotos/allende-960.webp",
+      "/fotos/allende-1920.webp",
+      "/fotos/allende-480.avif",
+      "/fotos/allende-720.avif",
+      "/fotos/allende-960.avif",
+      "/fotos/allende-1440.avif"
+    ],
+    "author": "Jorge L. Valdivia",
+    "source": "https://unsplash.com/photos/colorful-colonial-buildings-line-a-street-with-a-church-spire-t7IXugwbTKk",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "cenote",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Agua turquesa y roca caliza en un cenote",
+      "en": "Turquoise water and limestone at a cenote"
+    },
+    "section": "Riviera Maya, Entre cenotes",
+    "files": [
+      "/fotos/cenote-480.webp",
+      "/fotos/cenote-960.webp",
+      "/fotos/cenote-1920.webp",
+      "/fotos/cenote-480.avif",
+      "/fotos/cenote-720.avif",
+      "/fotos/cenote-960.avif",
+      "/fotos/cenote-1440.avif"
+    ],
+    "author": "Earth",
+    "source": "https://unsplash.com/photos/photography-of-people-swims-on-body-of-water-with-cave-Qhvae0iiCq8",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "tacos",
+    "category": "gastronomia",
+    "alt": {
+      "es": "Tacos con cebolla, cilantro y limón",
+      "en": "Tacos with onion, coriander and lime"
+    },
+    "section": "Gastronomía",
+    "files": [
+      "/fotos/tacos-480.webp",
+      "/fotos/tacos-960.webp",
+      "/fotos/tacos-1920.webp",
+      "/fotos/tacos-480.avif",
+      "/fotos/tacos-720.avif",
+      "/fotos/tacos-960.avif",
+      "/fotos/tacos-1440.avif"
+    ],
+    "author": "Jeswin Thomas",
+    "source": "https://unsplash.com/photos/beef-tacos-with-onion-and-cilantro-z_PfaGzeN9E",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "event",
+    "category": "celebraciones",
+    "alt": {
+      "es": "Montaje de ceremonia en la playa",
+      "en": "A ceremony setting on the beach"
+    },
+    "section": "Eventos",
+    "files": [
+      "/fotos/event-480.webp",
+      "/fotos/event-960.webp",
+      "/fotos/event-1920.webp",
+      "/fotos/event-480.avif",
+      "/fotos/event-720.avif",
+      "/fotos/event-960.avif",
+      "/fotos/event-1440.avif"
+    ],
+    "author": "Meg von Haartman",
+    "source": "https://unsplash.com/photos/a-bunch-of-chairs-sitting-on-top-of-a-sandy-beach-P4pLW5k5_5c",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "van",
+    "category": "transportacion",
+    "alt": {
+      "es": "Vehículo de pasajeros en una carretera arbolada",
+      "en": "A passenger van on a tree-lined road"
+    },
+    "section": "Transportación",
+    "files": [
+      "/fotos/van-480.webp",
+      "/fotos/van-960.webp",
+      "/fotos/van-1920.webp",
+      "/fotos/van-480.avif",
+      "/fotos/van-720.avif",
+      "/fotos/van-960.avif",
+      "/fotos/van-1440.avif"
+    ],
+    "author": "Janosch Jost",
+    "source": "https://unsplash.com/photos/a-black-van-driving-down-a-road-next-to-a-forest-hL7rNgAUEBQ",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "sail",
+    "category": "experiencias",
+    "alt": {
+      "es": "Embarcación frente a las rocas de Los Cabos",
+      "en": "A boat by the cliffs of Los Cabos"
+    },
+    "section": "Privadas, Por el mar de Cortés",
+    "files": [
+      "/fotos/sail-480.webp",
+      "/fotos/sail-960.webp",
+      "/fotos/sail-1920.webp",
+      "/fotos/sail-480.avif",
+      "/fotos/sail-720.avif",
+      "/fotos/sail-960.avif",
+      "/fotos/sail-1440.avif"
+    ],
+    "author": "Shahrzad Kosari",
+    "source": "https://unsplash.com/photos/a-boat-in-a-body-of-water-near-some-rocks-LypSZg22u-o",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "music",
+    "category": "eventos",
+    "alt": {
+      "es": "Músicos en la Plaza Garibaldi",
+      "en": "Musicians in Plaza Garibaldi"
+    },
+    "section": "Entretenimiento",
+    "files": [
+      "/fotos/music-480.webp",
+      "/fotos/music-960.webp",
+      "/fotos/music-1920.webp",
+      "/fotos/music-480.avif",
+      "/fotos/music-720.avif",
+      "/fotos/music-960.avif",
+      "/fotos/music-1440.avif"
+    ],
+    "author": "Jack Prommel",
+    "source": "https://unsplash.com/photos/a-couple-of-men-that-are-playing-guitars-WGv70SoBQTU",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "grill",
+    "category": "gastronomia",
+    "alt": {
+      "es": "Carne asada sobre el fuego",
+      "en": "Meat cooking on an open grill"
+    },
+    "section": "Gastronomía",
+    "files": [
+      "/fotos/grill-480.webp",
+      "/fotos/grill-960.webp",
+      "/fotos/grill-1920.webp",
+      "/fotos/grill-480.avif",
+      "/fotos/grill-720.avif",
+      "/fotos/grill-960.avif",
+      "/fotos/grill-1440.avif"
+    ],
+    "author": "Hugo VerBer",
+    "source": "https://unsplash.com/photos/a-close-up-of-a-grill-with-meat-on-it-7Ja8Pgr8VQI",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "hotel",
+    "category": "experiencias",
+    "alt": {
+      "es": "Terraza con piscina junto a la playa",
+      "en": "Pool terrace next to the beach"
+    },
+    "section": "Servicios personalizados, Cancún",
+    "files": [
+      "/fotos/hotel-480.webp",
+      "/fotos/hotel-960.webp",
+      "/fotos/hotel-1920.webp",
+      "/fotos/hotel-480.avif",
+      "/fotos/hotel-720.avif",
+      "/fotos/hotel-960.avif",
+      "/fotos/hotel-1440.avif"
+    ],
+    "author": "Carlos Huchim",
+    "source": "https://unsplash.com/photos/aerial-view-of-swimming-pool-BhoSgvRMOlQ",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "shore",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Playa rodeada de palmeras",
+      "en": "A palm-fringed beach"
+    },
+    "section": "Riviera Maya",
+    "files": [
+      "/fotos/shore-480.webp",
+      "/fotos/shore-960.webp",
+      "/fotos/shore-1920.webp",
+      "/fotos/shore-480.avif",
+      "/fotos/shore-720.avif",
+      "/fotos/shore-960.avif",
+      "/fotos/shore-1440.avif"
+    ],
+    "author": "Chris Turgeon",
+    "source": "https://unsplash.com/photos/an-aerial-view-of-a-beach-with-palm-trees-blnHs_4Ravg",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "coast",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Olas y arena vistas desde el aire en Tulum",
+      "en": "Waves and sand from the air in Tulum"
+    },
+    "section": "Tulum",
+    "files": [
+      "/fotos/coast-480.webp",
+      "/fotos/coast-960.webp",
+      "/fotos/coast-1920.webp",
+      "/fotos/coast-480.avif",
+      "/fotos/coast-720.avif",
+      "/fotos/coast-960.avif",
+      "/fotos/coast-1440.avif"
+    ],
+    "author": "Spencer  Watson",
+    "source": "https://unsplash.com/photos/aerial-photography-of-beach-shore-during-daytime-ioy3bN5Irew",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado, recorte editorial y conversión a WebP y AVIF."
+  },
+  {
+    "id": "boardroom",
+    "category": "eventos",
+    "alt": {
+      "es": "Sala de reunión con mesa de madera y sillas naranjas",
+      "en": "A meeting room with a wooden table and orange chairs"
+    },
+    "section": "Servicios corporativos (imagen ilustrativa)",
+    "files": [
+      "/fotos/boardroom-480.webp",
+      "/fotos/boardroom-960.webp",
+      "/fotos/boardroom-1920.webp",
+      "/fotos/boardroom-480.avif",
+      "/fotos/boardroom-720.avif",
+      "/fotos/boardroom-960.avif",
+      "/fotos/boardroom-1440.avif"
+    ],
+    "author": "Jakub Żerdzicki",
+    "source": "https://unsplash.com/photos/orange-chairs-around-a-wooden-conference-table-0_OlKblZ4eY",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado y conversión a AVIF y WebP."
+  },
+  {
+    "id": "conference",
+    "category": "eventos",
+    "alt": {
+      "es": "Salón de congresos con mesas redondas y pantallas",
+      "en": "Conference hall with round tables and projection screens"
+    },
+    "section": "Servicios corporativos (imagen ilustrativa)",
+    "files": [
+      "/fotos/conference-480.webp",
+      "/fotos/conference-960.webp",
+      "/fotos/conference-1920.webp",
+      "/fotos/conference-480.avif",
+      "/fotos/conference-720.avif",
+      "/fotos/conference-960.avif",
+      "/fotos/conference-1440.avif"
+    ],
+    "author": "CHUTTERSNAP",
+    "source": "https://unsplash.com/photos/conference-room-with-round-tables-Q_KdjKxntH8",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado y conversión a AVIF y WebP."
+  },
+  {
+    "id": "hermosillo",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Vista aérea de Hermosillo al atardecer",
+      "en": "Aerial view of Hermosillo at sunset"
+    },
+    "section": "Sonora, galería",
+    "files": [
+      "/fotos/hermosillo-480.webp",
+      "/fotos/hermosillo-960.webp",
+      "/fotos/hermosillo-1920.webp",
+      "/fotos/hermosillo-480.avif",
+      "/fotos/hermosillo-720.avif",
+      "/fotos/hermosillo-960.avif",
+      "/fotos/hermosillo-1440.avif"
+    ],
+    "author": "Frankie Lopez",
+    "source": "https://unsplash.com/photos/a-city-with-a-road-and-a-sunset-1f0XqnWeMtE",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado y conversión a AVIF y WebP."
+  },
+  {
+    "id": "desierto-altar",
+    "category": "naturaleza",
+    "alt": {
+      "es": "Ondas en la arena del desierto de Altar, Sonora",
+      "en": "Ripples in the sand of the Altar Desert, Sonora"
+    },
+    "section": "Sonora, galería",
+    "files": [
+      "/fotos/desierto-altar-480.webp",
+      "/fotos/desierto-altar-960.webp",
+      "/fotos/desierto-altar-1920.webp",
+      "/fotos/desierto-altar-480.avif",
+      "/fotos/desierto-altar-720.avif",
+      "/fotos/desierto-altar-960.avif",
+      "/fotos/desierto-altar-1440.avif"
+    ],
+    "author": "Orlando Garcia",
+    "source": "https://unsplash.com/photos/a-close-up-of-a-sand-dune-with-wavy-lines-qETmnSvGEHM",
+    "platform": "Unsplash",
+    "license": "Unsplash License",
+    "licenseURL": "https://unsplash.com/license",
+    "attribution": "Opcional; acreditado en Información legal.",
+    "edits": "Redimensionado y conversión a AVIF y WebP."
+  }
+]

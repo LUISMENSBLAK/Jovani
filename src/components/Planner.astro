@@ -1,0 +1,111 @@
+---
+import { company, type Lang } from "../data/company";
+import { destinations } from "../data/catalog";
+import { states } from "../data/states";
+import { local, path } from "../data/pages";
+import { types } from "../data/planner";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import "../styles/planner.css";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = local(lang);
+const recipient = company.mailboxes.info;
+---
+
+<div class="planner wrap">
+  <header class="planner-intro">
+    <h1>{t("Cotiza tu evento", "Plan your event")} <em>{t("o experiencia", "or experience")}</em></h1>
+    <p>{t(
+      "Cuéntanos qué tienes en mente para tu evento, viaje o celebración en México.",
+      "Tell us what you have in mind for your event, trip or celebration in Mexico.",
+    )}</p>
+    <figure class="planner-photo">
+      <Photo id="event" alt={t("Montaje de ceremonia frente al mar", "Seafront ceremony setup")} sizes="(max-width: 760px) 0px, 430px" />
+    </figure>
+  </header>
+
+  <form id="planner" data-email={recipient} method="post" novalidate>
+    <details class="planner-catalog-brief" data-planner-brief hidden>
+      <summary>{t("Tu selección del catálogo", "Your catalogue selection")}</summary>
+      <ul></ul>
+    </details>
+
+    <div class="planner-fields">
+      <div>
+        <label for="plan-name">{t("Nombre completo", "Full name")} <span aria-hidden="true">*</span></label>
+        <input id="plan-name" name="fullName" autocomplete="name" maxlength="100" required />
+      </div>
+      <div>
+        <label for="plan-email">{t("Correo electrónico", "Email address")} <span aria-hidden="true">*</span></label>
+        <input id="plan-email" name="email" type="email" autocomplete="email" maxlength="180" required />
+      </div>
+      <div>
+        <label for="plan-type">{t("Tipo de proyecto", "Project type")} <span aria-hidden="true">*</span></label>
+        <select id="plan-type" name="type" required>
+          <option value="">{t("Selecciona una opción", "Select an option")}</option>
+          {types.map(([key, copy]) => <option value={key}>{copy[lang]}</option>)}
+        </select>
+      </div>
+      <div>
+        <label for="plan-destination">{t("Destino", "Destination")} <small>{t("(opcional)", "(optional)")}</small></label>
+        <select id="plan-destination" name="destination">
+          <option value="">{t("Por definir", "Still deciding")}</option>
+          <optgroup label={t("Destinos", "Destinations")}>
+            {destinations.filter((destination) => destination.active).map((destination) => (
+              <option value={destination.id}>
+                {destination.id === "ciudad-de-mexico" ? t(destination.name, "Mexico City") : destination.name}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label={t("Estados", "States")}>
+            {states.map((state) => <option value={"state:" + state.id}>{state.name[lang]}</option>)}
+          </optgroup>
+          <option value="other">{t("Otro destino", "Another destination")}</option>
+        </select>
+      </div>
+      <div class="planner-message">
+        <label for="plan-notes">{t("Cuéntanos qué necesitas", "Tell us what you need")} <span aria-hidden="true">*</span></label>
+        <textarea id="plan-notes" name="notes" rows="3" maxlength="1500" aria-describedby="plan-notes-help" required></textarea>
+        <p id="plan-notes-help">{t(
+          "Si ya sabes las fechas o cuántas personas asistirán, puedes incluirlo aquí.",
+          "If you know the dates or the number of guests, you can include them here.",
+        )}</p>
+      </div>
+    </div>
+
+    <div class="planner-privacy">
+      <label for="plan-consent">
+        <input id="plan-consent" name="consent" type="checkbox" required />
+        <span>{t("Acepto que mis datos se usen para responder a esta solicitud.", "I agree to my details being used to respond to this enquiry.")}</span>
+      </label>
+      <a href={path(lang, "legal") + "#privacidad"} target="_blank" rel="noopener">
+        {t("Privacidad", "Privacy")}
+      </a>
+    </div>
+
+    <p class="planner-error" id="plan-error" role="alert" hidden></p>
+    <button class="planner-submit" type="submit" data-plan-submit data-ready="false" disabled>
+      <span>{recipient ? t("Abrir solicitud en mi correo", "Open enquiry in my email app") : t("Preparar solicitud", "Prepare enquiry")}</span>
+      <Icon />
+    </button>
+    <p class="planner-method">
+      {recipient
+        ? t("Tu aplicación de correo abrirá el borrador para que lo envíes.", "Your email app will open the draft so you can send it.")
+        : t("Podrás descargar una copia de tu solicitud.", "You can download a copy of your enquiry.")}
+    </p>
+
+    <div class="planner-prepared" data-plan-prepared hidden>
+      <p role="status">{t("Tu borrador está listo.", "Your draft is ready.")}</p>
+      <div>
+        {recipient && <a data-plan-email>{t("Volver a abrir el correo", "Reopen email draft")}</a>}
+        <button type="button" class="under" data-download>{t("Descargar borrador", "Download draft")}</button>
+        <button type="button" class="under" data-plan-reset>{t("Nueva solicitud", "New enquiry")}</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+<script>
+  import "../scripts/planner";
+</script>

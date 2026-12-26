@@ -1,0 +1,202 @@
+.home-finder .finder-layout form,
+.brief-panel {
+  box-shadow:
+    1px 3px 0 #b8a7974f,
+    4px 8px 0 #b8a79729;
+}
+.terrain-stage {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  color: #fff3dc;
+  background: linear-gradient(150deg, #2c5564, #173442 44%, #0d222f);
+  border: 1px solid #a7c3c05c;
+  box-shadow:
+    0 1px 0 #c7d7ce80 inset,
+    3px 8px 0 #08182382,
+    20px 29px 42px #08182345;
+}
+.terrain-caption,
+.terrain-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 13px;
+  min-height: 51px;
+  padding: 8px clamp(12px, 2vw, 22px);
+  font-size: 13px;
+}
+.terrain-caption {
+  border-bottom: 1px solid #bdd0d437;
+}
+.terrain-footer {
+  border-top: 1px solid #bdd0d437;
+}
+.terrain-caption strong {
+  font-weight: 600;
+}
+.terrain-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  color: #f8edda;
+}
+.terrain-controls button,
+.terrain-optin {
+  min-height: 40px;
+  min-width: 32px;
+  padding: 0 7px;
+  font-size: 11px;
+  border-bottom: 1px solid transparent;
+}
+.terrain-controls .terrain-icon {
+  font-size: 18px;
+}
+.terrain-controls button:hover,
+.terrain-controls button:focus-visible,
+.terrain-controls button[aria-pressed="true"] {
+  border-color: #eabc9e;
+  color: #f9cb9d;
+}
+.terrain-viewport {
+  position: relative;
+  isolation: isolate;
+  height: clamp(280px, 33vw, 530px);
+  background:
+    radial-gradient(ellipse at 42% 42%, #9fb5a51c, transparent 58%),
+    repeating-linear-gradient(90deg, #c6d6d21c 0 1px, transparent 1px 12.5%),
+    repeating-linear-gradient(0deg, #c6d6d21c 0 1px, transparent 1px 20%);
+}
+.terrain-flat,
+.terrain-viewport > canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.terrain-viewport > canvas {
+  touch-action: pan-y;
+  cursor: grab;
+}
+.terrain-viewport > canvas.dragging {
+  cursor: grabbing;
+}
+.terrain-viewport > canvas:focus-visible {
+  outline-offset: -3px;
+}
+.terrain-flat {
+  display: grid;
+  place-items: center;
+  padding: 13px 15px;
+}
+.terrain-flat > .country-map {
+  width: 100%;
+  max-height: 100%;
+}
+.terrain-footer span {
+  font-weight: 600;
+}
+.terrain-footer a {
+  color: #fff0cb;
+  text-underline-offset: 4px;
+  text-decoration: underline;
+}
+.terrain-footer small {
+  margin-left: auto;
+  font-size: 11px;
+  color: #efdbc3;
+}
+.terrain-flat [data-map-state][aria-current="page"] path {
+  fill: #eabc9e;
+}
+.geography-hero,
+.state-hero {
+  padding-block: clamp(31px, 5vw, 78px);
+}
+.state-window {
+  background: var(--surface-soft);
+  padding-block: 36px 30px;
+}
+.state-window-inner {
+  margin-block: 0;
+}
+.state-window-photo {
+  aspect-ratio: 2.85;
+  overflow: hidden;
+  box-shadow: 6px 9px 0 #aa9b814f;
+}
+.state-window-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 64%;
+}
+.state-window figcaption {
+  margin-top: 16px;
+  color: #49575a;
+  font-size: 12px;
+}
+
+.offer-open {
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  letter-spacing: inherit;
+}
+.offer-open:hover,
+.offer-open:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+@media (max-width: 740px) {
+  .terrain-viewport {
+    height: clamp(245px, 71vw, 390px);
+  }
+  .terrain-caption {
+    flex-wrap: wrap;
+    padding: 4px 10px;
+  }
+  .terrain-caption strong {
+    font-size: 12px;
+  }
+  .terrain-controls {
+    justify-content: flex-end;
+    gap: 1px;
+  }
+  .terrain-controls button {
+    min-width: 32px;
+    min-height: 41px;
+    padding-inline: 5px;
+  }
+  .terrain-footer {
+    padding-inline: 10px;
+  }
+  .state-window {
+    padding-block: 23px 20px;
+  }
+  .state-window-photo {
+    aspect-ratio: 1.65;
+  }
+}
+
+.state-launches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  max-width: 46ch;
+  margin-top: 17px;
+  border-top: 1px solid #d6dac254;
+}
+.state-launches a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 43px;
+  color: #ffdab1;
+  font-size: 13px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}

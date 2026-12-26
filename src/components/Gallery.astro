@@ -1,0 +1,141 @@
+---
+import photos from "../data/photos.json";
+import type { Lang } from "../data/company";
+import { local } from "../data/pages";
+import Icon from "./Icon.astro";
+import Photo from "./Photo.astro";
+interface Props {
+  lang: Lang;
+  ids?: string[];
+  filters?: boolean;
+}
+const { lang, ids, filters = true } = Astro.props,
+  t = local(lang);
+const records = ids
+  ? ids.map((id) => photos.find((p) => p.id === id)!).filter(Boolean)
+  : photos;
+const categories: Record<string, string> = {
+  destinos: t("Destinos", "Destinations"),
+  naturaleza: t("Naturaleza", "Nature"),
+  experiencias: t("Experiencias", "Experiences"),
+  eventos: t("Eventos", "Events"),
+  gastronomia: t("Gastronomía", "Dining"),
+  transportacion: t("Transportación", "Transfers"),
+  celebraciones: t("Celebraciones", "Celebrations"),
+};
+---
+
+<div class="gallery-block">
+  {filters && (
+    <div
+      class="filter-row"
+      aria-label={t("Filtrar fotografías", "Filter photographs")}
+    >
+      {[["all", t("Todas", "All")], ...Object.entries(categories)].map(
+        ([key, label], i) => (
+          <button type="button" data-filter={key} aria-pressed={i === 0}>
+            {label}
+          </button>
+        ),
+      )}
+    </div>
+  )}
+  <div class="gallery">
+    {records.map((p) => (
+      <button
+        type="button"
+        class="gallery-tile"
+        data-category={p.category}
+        data-photo={p.id}
+        data-caption={p.alt[lang]}
+        data-credit={p.author}
+        aria-label={t("Ampliar", "Enlarge") + " · " + p.alt[lang]}
+      >
+        <Photo id={p.id} alt={p.alt[lang]} />
+      </button>
+    ))}
+  </div>
+  <dialog
+    class="lightbox"
+    aria-label={t("Fotografía ampliada", "Enlarged photograph")}
+  >
+    <div class="lightbar">
+      <button
+        data-close
+        class="round"
+        aria-label={t("Cerrar", "Close")}
+        autofocus
+      >
+        <Icon name="close" />
+      </button>
+    </div>
+    <img data-large alt="" />
+    <div class="lightbar">
+      <div>
+        <strong data-caption-text></strong>
+        <small data-credit-text></small>
+      </div>
+      <div class="pair">
+        <button data-prev class="round" aria-label={t("Anterior", "Previous")}>
+          <Icon name="back" />
+        </button>
+        <button data-next class="round" aria-label={t("Siguiente", "Next")}>
+          <Icon />
+        </button>
+      </div>
+    </div>
+  </dialog>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>(".gallery-block").forEach((root) => {
+    const tiles = [...root.querySelectorAll<HTMLButtonElement>("[data-photo]")],
+      dialog = root.querySelector("dialog")!,
+      img = dialog.querySelector<HTMLImageElement>("[data-large]")!;
+    let index = 0,
+      source: HTMLButtonElement | undefined;
+    const visible = () => tiles.filter((t) => !t.hidden);
+    function show(n: number) {
+      const list = visible();
+      index = (n + list.length) % list.length;
+      const el = list[index];
+      img.src = "/fotos/" + el.dataset.photo + "-1920.webp";
+      img.alt = el.dataset.caption!;
+      dialog.querySelector("[data-caption-text]")!.textContent = img.alt;
+      dialog.querySelector("[data-credit-text]")!.textContent =
+        el.dataset.credit + " / Unsplash";
+    }
+    tiles.forEach(
+      (el) =>
+        (el.onclick = () => {
+          source = el;
+          show(visible().indexOf(el));
+          dialog.showModal();
+        }),
+    );
+    root.querySelectorAll<HTMLButtonElement>("[data-filter]").forEach(
+      (btn) =>
+        (btn.onclick = () => {
+          root
+            .querySelectorAll("[data-filter]")
+            .forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+          tiles.forEach(
+            (el) =>
+              (el.hidden =
+                btn.dataset.filter !== "all" &&
+                el.dataset.category !== btn.dataset.filter),
+          );
+        }),
+    );
+    dialog.querySelector<HTMLButtonElement>("[data-close]")!.onclick = () =>
+      dialog.close();
+    dialog.querySelector<HTMLButtonElement>("[data-next]")!.onclick = () =>
+      show(index + 1);
+    dialog.querySelector<HTMLButtonElement>("[data-prev]")!.onclick = () =>
+      show(index - 1);
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") show(index + 1);
+      if (e.key === "ArrowLeft") show(index - 1);
+    });
+    dialog.addEventListener("close", () => source?.focus());
+  });
+</script>

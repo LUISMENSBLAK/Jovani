@@ -1,0 +1,97 @@
+---
+import type { Lang } from "../data/company";
+import { local, path } from "../data/pages";
+import photos from "../data/photos.json";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = local(lang);
+const featured = [
+  {
+    id: "empresas",
+    title: t("Eventos para empresas", "Corporate events"),
+    action: t("Ver eventos corporativos", "Explore corporate events"),
+    image: "conference",
+    copy: t(
+      "Reúne congresos, incentivos, producción y movilidad de invitados en una agenda.",
+      "Bring congresses, incentives, event production and guest transport into one programme.",
+    ),
+  },
+  {
+    id: "experiencias",
+    title: t("Viajes privados", "Private travel"),
+    action: t("Ver experiencias", "Explore experiences"),
+    image: "ruins2",
+    copy: t(
+      "Traza rutas de patrimonio, costa y naturaleza con tiempo para quedarte donde quieras.",
+      "Plan heritage, coast and nature itineraries with time to linger where you like.",
+    ),
+  },
+  {
+    id: "eventos",
+    title: t("Celebraciones", "Celebrations"),
+    action: t("Ver celebraciones", "Explore celebrations"),
+    image: "event",
+    copy: t(
+      "Elige el espacio, el menú y la llegada de tus invitados en una sola propuesta.",
+      "Bring the venue, the menu and guest arrivals together in one brief.",
+    ),
+  },
+  {
+    id: "transportacion",
+    title: t("Transportación", "Transport"),
+    action: t("Ver opciones de traslado", "Explore transfer options"),
+    image: "van",
+    copy: t(
+      "Alinea llegadas, traslados entre sedes y transporte de grupo con tu itinerario.",
+      "Align arrivals, venue shuttles and group transport with your itinerary.",
+    ),
+  },
+  {
+    id: "gastronomia",
+    title: t("Gastronomía", "Dining"),
+    action: t("Ver opciones gastronómicas", "Explore dining options"),
+    image: "grill",
+    copy: t(
+      "Combina cocina regional, cenas privadas, parrilladas y banquetes en tu programa.",
+      "Include regional cooking, private dinners, barbecues and banquets in your programme.",
+    ),
+  },
+];
+---
+
+<section class="featured-services" id="coleccion" aria-labelledby="featured-services-heading">
+  <div class="wrap">
+    <div class="featured-services-heading">
+      <h2 id="featured-services-heading">
+        {t("Eventos y experiencias", "Events and experiences")}
+      </h2>
+      <a class="editorial-link" href={path(lang, "servicios")}>
+        {t("Todos los servicios", "All services")}
+      </a>
+    </div>
+    <div class="featured-services-list">
+      {featured.map((service) => (
+        <article class="featured-service" id={"servicio-" + service.id}>
+          <div class="featured-service-photo">
+            <Photo
+              id={service.image}
+              alt={photos.find((photo) => photo.id === service.image)!.alt[lang]}
+              sizes="(max-width: 700px) 90vw, (max-width: 1440px) 47vw, 760px"
+            />
+          </div>
+          <div class="featured-service-content">
+            <h3>{service.title}</h3>
+            <p>{service.copy}</p>
+            <a class="featured-service-link" href={path(lang, service.id)}>
+              {service.action} <Icon size={17} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

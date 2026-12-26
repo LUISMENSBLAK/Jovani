@@ -1,0 +1,268 @@
+---
+import { path, local } from "../data/pages";
+import type { Lang } from "../data/company";
+import catalogPhotos from "../data/offer-photos.json";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+const { lang } = Astro.props as { lang: Lang };
+const t = local(lang);
+const gala = catalogPhotos.files.gala;
+const formats = [
+  {
+    title: t("Congresos y convenciones", "Congresses and conventions"),
+    photo: "conference",
+    alt: t(
+      "Salón de congresos con mesas redondas",
+      "Conference hall with round tables",
+    ),
+    detail: t(
+      "Una agenda que coordina plenarias, salas simultáneas, acreditaciones y movilidad entre sedes.",
+      "One programme coordinating plenaries, breakout rooms, credentials and venue shuttles.",
+    ),
+    pieces: [
+      t("Sedes y alojamiento", "Venues and stays"),
+      t("Registro de asistentes", "Attendee registration"),
+      t("Producción híbrida", "Hybrid production"),
+    ],
+  },
+  {
+    title: t("Viajes de incentivo", "Incentive travel"),
+    photo: "sail",
+    alt: t(
+      "Embarcación frente a las rocas de Los Cabos",
+      "A boat by the cliffs of Los Cabos",
+    ),
+    detail: t(
+      "Reconoce a tu equipo con una estancia que combine actividades locales, mesa y horarios de descanso.",
+      "Recognise your team with a stay that brings together local activities, dining and downtime.",
+    ),
+    pieces: [
+      t("Itinerarios para grupos", "Group itineraries"),
+      t("Actividades de integración", "Team-building activities"),
+      t("Cena de reconocimiento", "Recognition dinner"),
+    ],
+  },
+  {
+    title: t(
+      "Retiros y encuentros ejecutivos",
+      "Retreats and executive meetings",
+    ),
+    photo: "boardroom",
+    alt: t(
+      "Sala de reunión con mesa de madera",
+      "Meeting room with a wooden table",
+    ),
+    detail: t(
+      "Organiza sesiones de estrategia con espacios de trabajo, movilidad privada y atención a los invitados.",
+      "Organise strategy sessions with workspaces, private transport and guest hospitality.",
+    ),
+    pieces: [
+      t("Búsqueda de espacios", "Venue sourcing"),
+      t("Traslados ejecutivos", "Executive transfers"),
+      t("Concierge para invitados", "Guest concierge"),
+    ],
+  },
+  {
+    title: t("Lanzamientos y galas", "Launches and galas"),
+    photo: gala.id,
+    alt: gala.alt[lang],
+    detail: t(
+      "Alinea el recorrido de invitados, el concepto de montaje y el programa técnico con el objetivo del evento.",
+      "Align guest flow, design and the technical schedule with the goals of your event.",
+    ),
+    pieces: [
+      t("Escenografía e iluminación", "Set design and lighting"),
+      t("Menú y servicio", "Menu and service"),
+      t("Foto, video y entretenimiento", "Photo, video and entertainment"),
+    ],
+  },
+];
+const phases = [
+  [
+    t("Definimos el objetivo", "Define the objective"),
+    t(
+      "Ciudad, audiencia, fechas, presupuesto y resultado esperado.",
+      "City, audience, dates, budget and intended outcome.",
+    ),
+  ],
+  [
+    t("Estructuramos la propuesta", "Structure the proposal"),
+    t(
+      "Sedes, estancias, rutas, producción y alternativas de contingencia.",
+      "Venues, accommodation, routes, production and fallback options.",
+    ),
+  ],
+  [
+    t("Ordenamos la operación", "Plan the operation"),
+    t(
+      "Programa técnico, tiempos de traslado y seguimiento por responsable.",
+      "Technical schedule, transfer windows and named responsibilities.",
+    ),
+  ],
+];
+---
+
+<section class="enterprise-hero">
+  <div class="wrap enterprise-hero-grid">
+    <div>
+      <a class="ent-back" href={path(lang, "")}>
+        {t("Inicio", "Home")}
+      </a>
+      <p class="ent-kicker">
+        {t("Para empresas y agencias", "For companies and agencies")}
+      </p>
+      <h1>
+        {t("Del objetivo", "From objectives")}
+        <br />
+        <em>{t("a la operación.", "to delivery.")}</em>
+      </h1>
+      <p>
+        {t(
+          "Viajes de incentivo, congresos y encuentros de marca con hospedaje, movilidad y producción en una misma propuesta.",
+          "Incentive travel, congresses and brand events with accommodation, transport and production in one brief.",
+        )}
+      </p>
+      <a
+        class="ent-action"
+        href={path(lang, "disena") + "?service=corporativo"}
+      >
+        {t("Preparar un proyecto corporativo", "Build a corporate brief")}
+      </a>
+    </div>
+    <figure>
+      <Photo
+        id="conference"
+        alt={t(
+          "Salón de congresos con mesas redondas y pantallas",
+          "Conference hall with round tables and projection screens",
+        )}
+        priority
+        sizes="(max-width: 700px) 90vw, 43vw"
+      />
+      <figcaption>
+        {t(
+          "Imagen de referencia · Montaje de convención",
+          "Reference photograph · Convention layout",
+        )}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap corporate-formats" id="formatos" data-corporate-formats aria-labelledby="format-title">
+  <header class="ent-section-title">
+    <h2 id="format-title">{t("Elige el formato", "Choose a format")}</h2>
+  </header>
+  <div class="format-gallery">
+    <div
+      class="format-picker"
+      role="group"
+      aria-label={t("Formatos corporativos", "Corporate formats")}
+    >
+      {formats.map((format, index) => (
+        <button
+          type="button"
+          data-format={index}
+          aria-controls={"format-" + index}
+          aria-pressed={index === 0}
+        >
+          <img
+            src={format.photo === gala.id ? gala.thumbnail : "/fotos/" + format.photo + "-480.avif"}
+            alt=""
+            width="480"
+            height="300"
+            loading="lazy"
+            decoding="async"
+          />
+          <span>{format.title}</span>
+        </button>
+      ))}
+    </div>
+    <div>
+      {formats.map((format, index) => (
+        <article
+          class="format-panel"
+          id={"format-" + index}
+          data-format-panel={index}
+          hidden={index !== 0}
+        >
+          <figure class="format-image">
+            {format.photo === gala.id ? (
+              <img src={gala.preview} alt={format.alt} width="1400" height="960" loading="lazy" decoding="async" />
+            ) : (
+              <Photo
+                id={format.photo}
+                alt={format.alt}
+                sizes="(max-width: 760px) 90vw, 53vw"
+              />
+            )}
+          </figure>
+          <div class="format-copy">
+            <h3>{format.title}</h3>
+            <p>{format.detail}</p>
+            <ul>
+              {format.pieces.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <a
+              class="ent-action"
+              href={
+                path(lang, "disena") +
+                "?service=corporativo&interest=" +
+                encodeURIComponent(format.title)
+              }
+            >
+              {t("Cotizar este formato", "Enquire about this format")}
+              <Icon size={16} />
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+<section class="enterprise-process">
+  <div class="wrap">
+    <h2>
+      {t("Una solicitud, un plan de trabajo", "One enquiry, one working plan")}
+    </h2>
+    <div class="process-line">
+      {phases.map(([title, detail]) => (
+        <article>
+          <h3>{title}</h3>
+          <p>{detail}</p>
+        </article>
+      ))}
+    </div>
+    <a class="ent-link" href={path(lang, "estados")}>
+      {t(
+        "Explorar sedes y servicios por estado",
+        "Explore locations and services by state",
+      )}
+    </a>
+  </div>
+</section>
+<script>
+  const formats = document.querySelector("[data-corporate-formats]")!;
+  const buttons = [
+    ...formats.querySelectorAll<HTMLButtonElement>("[data-format]"),
+  ];
+  const panels = formats.querySelectorAll<HTMLElement>("[data-format-panel]");
+  function show(index: number) {
+    buttons.forEach((button, position) => {
+      button.setAttribute("aria-pressed", String(position === index));
+      panels[position].hidden = position !== index;
+    });
+  }
+  for (const [index, button] of buttons.entries()) {
+    button.addEventListener("click", () => show(index));
+    button.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      const direction = event.key === "ArrowRight" ? 1 : -1;
+      const next = (index + direction + buttons.length) % buttons.length;
+      show(next);
+      buttons[next].focus();
+    });
+  }
+</script>

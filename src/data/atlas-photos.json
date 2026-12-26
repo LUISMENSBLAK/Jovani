@@ -1,0 +1,170 @@
+{
+  "chiapas": {
+    "alt": {
+      "es": "Templo de las Inscripciones en Palenque",
+      "en": "Temple of the Inscriptions at Palenque"
+    },
+    "author": "BIOLOGO JORGE AYALA",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Templo_de_las_Inscripciones_Palenque_Chiapas.jpg",
+    "preview": "/atlas-fotos/chiapas-preview.webp",
+    "large": "/atlas-fotos/chiapas-large.webp"
+  },
+  "chihuahua": {
+    "alt": {
+      "es": "Barrancas del Cobre, Chihuahua",
+      "en": "Copper Canyon, Chihuahua"
+    },
+    "author": "No machine-readable author provided. JensUhlenbrock~commonswiki assumed (based on copyright claims).",
+    "license": "Public domain",
+    "licenseURL": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Barranca_del_cobre_2.jpg",
+    "preview": "/atlas-fotos/chihuahua-preview.webp",
+    "large": "/atlas-fotos/chihuahua-large.webp"
+  },
+  "coahuila": {
+    "alt": {
+      "es": "Catedral de Santiago en Saltillo",
+      "en": "Cathedral of Saint James in Saltillo"
+    },
+    "author": "Barbara Hdz",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Catedral_de_Saltillo,_Coahuila_2012.jpg",
+    "preview": "/atlas-fotos/coahuila-preview.webp",
+    "large": "/atlas-fotos/coahuila-large.webp"
+  },
+  "colima": {
+    "alt": {
+      "es": "Volcán de Colima visto desde sus alrededores",
+      "en": "Volcán de Colima seen from the surrounding area"
+    },
+    "author": "Jrobertiko",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Volcan_de_Colima_2.jpg",
+    "preview": "/atlas-fotos/colima-preview.webp",
+    "large": "/atlas-fotos/colima-large.webp"
+  },
+  "durango": {
+    "alt": {
+      "es": "Plaza de Armas de Victoria de Durango",
+      "en": "Plaza de Armas in Victoria de Durango"
+    },
+    "author": "Oliver Alexander Anderson Huerta from Durango, Mexico",
+    "license": "CC BY 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panoramica_plaza_de_armas_Durango.jpg",
+    "preview": "/atlas-fotos/durango-preview.webp",
+    "large": "/atlas-fotos/durango-large.webp"
+  },
+  "guerrero": {
+    "alt": {
+      "es": "Costa de la zona Diamante de Acapulco",
+      "en": "Acapulco’s Diamante coastline"
+    },
+    "author": "Mitrush",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Skyscrapers_in_Acapulco_Diamante.jpg",
+    "preview": "/atlas-fotos/guerrero-preview.webp",
+    "large": "/atlas-fotos/guerrero-large.webp"
+  },
+  "estado-de-mexico": {
+    "alt": {
+      "es": "Zona arqueológica de Teotihuacán",
+      "en": "Teotihuacán archaeological site"
+    },
+    "author": "Hdlrosa",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:ZA77_Teotihuac%C3%A1n_edo_de_mex_Herberto_de_la_rosa.jpg",
+    "preview": "/atlas-fotos/estado-de-mexico-preview.webp",
+    "large": "/atlas-fotos/estado-de-mexico-large.webp"
+  },
+  "morelos": {
+    "alt": {
+      "es": "Panorámica de Tepoztlán desde el Tepozteco",
+      "en": "Panoramic view of Tepoztlán from El Tepozteco"
+    },
+    "author": "Jesús E Galván",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Vista_de_Tepoztl%C3%A1n_desde_el_Tepozteco.jpg",
+    "preview": "/atlas-fotos/morelos-preview.webp",
+    "large": "/atlas-fotos/morelos-large.webp"
+  },
+  "queretaro": {
+    "alt": {
+      "es": "Jardín Zenea en Santiago de Querétaro",
+      "en": "Jardín Zenea in Santiago de Querétaro"
+    },
+    "author": "Microstar",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Panor%C3%A1mica_Jard%C3%ADn_Zenea.jpg",
+    "preview": "/atlas-fotos/queretaro-preview.webp",
+    "large": "/atlas-fotos/queretaro-large.webp"
+  },
+  "san-luis-potosi": {
+    "alt": {
+      "es": "Las Pozas, Xilitla",
+      "en": "Las Pozas, Xilitla"
+    },
+    "author": "Rod Waddington from Kergunyah, Australia",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Las_Pozas,_Xilitla,_Mexico_(6177184459).jpg",
+    "preview": "/atlas-fotos/san-luis-potosi-preview.webp",
+    "large": "/atlas-fotos/san-luis-potosi-large.webp"
+  },
+  "tabasco": {
+    "alt": {
+      "es": "Río Grijalva y malecón de Villahermosa",
+      "en": "Grijalva River and waterfront in Villahermosa"
+    },
+    "author": "Alfonsobouchot",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Villahermosa_Vista_del_Grijalva.jpg",
+    "preview": "/atlas-fotos/tabasco-preview.webp",
+    "large": "/atlas-fotos/tabasco-large.webp"
+  },
+  "tamaulipas": {
+    "alt": {
+      "es": "Centro histórico de Tampico",
+      "en": "Historic centre of Tampico"
+    },
+    "author": "Comisión Mexicana de Filmaciones from México D. F., México",
+    "license": "CC BY-SA 2.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tampico,_Centro_Historico_(12059306706).jpg",
+    "preview": "/atlas-fotos/tamaulipas-preview.webp",
+    "large": "/atlas-fotos/tamaulipas-large.webp"
+  },
+  "tlaxcala": {
+    "alt": {
+      "es": "Centro de Tlaxcala",
+      "en": "Central Tlaxcala"
+    },
+    "author": "El Sombrerero",
+    "license": "CC BY-SA 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Tlaxcala1.jpg",
+    "preview": "/atlas-fotos/tlaxcala-preview.webp",
+    "large": "/atlas-fotos/tlaxcala-large.webp"
+  },
+  "veracruz": {
+    "alt": {
+      "es": "Teatro Francisco Javier Clavijero en Veracruz",
+      "en": "Francisco Javier Clavijero Theatre in Veracruz"
+    },
+    "author": "Alejandro borbolla",
+    "license": "CC BY-SA 3.0",
+    "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Teatro_Francisco_Javier_Clavijero.jpg",
+    "preview": "/atlas-fotos/veracruz-preview.webp",
+    "large": "/atlas-fotos/veracruz-large.webp"
+  }
+}

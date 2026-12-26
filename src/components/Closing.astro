@@ -1,0 +1,29 @@
+---
+import type { Lang } from "../data/company";
+import { path, local } from "../data/pages";
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props,
+  t = local(lang);
+---
+
+<aside class="closing">
+  <div class="wrap closing-inner">
+    <div>
+      <h2>
+        {t("Tu viaje comienza", "Your journey starts")}{" "}
+        <em>{t("contigo.", "with you.")}</em>
+      </h2>
+      <p>
+        {t(
+          "Reúne traslados, mesas, estancias y encuentros en un solo itinerario.",
+          "Bring transfers, meals, stays and gatherings into one itinerary.",
+        )}
+      </p>
+    </div>
+    <a class="editorial-link" href={path(lang, "disena")}>
+      {t("Diseña tu experiencia", "Design your experience")}
+    </a>
+  </div>
+</aside>

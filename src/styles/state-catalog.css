@@ -1,0 +1,249 @@
+.offer-catalog {
+  --catalog-line: var(--border);
+  --catalog-accent: var(--gold-soft);
+  scroll-margin-top: 16px;
+}
+.offer-catalog .ent-section-title {
+  align-items: end;
+  margin-bottom: clamp(20px, 3vw, 35px);
+}
+.offer-catalog .ent-section-title h2 {
+  max-width: 20ch;
+  font-size: clamp(46px, 6.4vw, 103px);
+  letter-spacing: -.025em;
+}
+.offer-catalog .ent-kicker {
+  color: var(--terra);
+  margin-bottom: 5px;
+}
+.offer-catalog .ent-section-title > p {
+  color: var(--muted);
+}
+.offer-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(9px, 1.3vw, 19px);
+  margin-bottom: clamp(22px, 3vw, 42px);
+}
+.offer-shortcuts button {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: clamp(126px, 16vw, 235px);
+  color: white;
+  padding: clamp(11px, 1.6vw, 23px);
+  text-align: start;
+  background: var(--forest);
+  overflow: hidden;
+  border-radius: 6px;
+}
+.offer-shortcuts img, .offer-shortcuts button::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+.offer-shortcuts button::after {
+  content: "";
+  background: linear-gradient(0deg, #13232ef5, #13232e95 40%, #13232e08 82%);
+}
+.offer-shortcuts button:hover::after {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.offer-shortcuts button[aria-pressed="true"]::after {
+  box-shadow: inset 0 0 0 4px var(--gold);
+}
+.offer-shortcuts span {
+  display: flex;
+  gap: 6px;
+  align-items: end;
+  justify-content: space-between;
+  width: 100%;
+  font: 600 clamp(21px, 3vw, 44px)/1 var(--display);
+}
+.offer-shortcuts svg {
+  flex: none;
+  color: #e7c797;
+}
+.offer-catalog .offer-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(225px, .34fr);
+  gap: clamp(20px, 3vw, 52px);
+}
+.offer-results {
+  min-width: 0;
+}
+.offer-filter {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: clamp(13px, 2vw, 25px);
+}
+.offer-filter .catalog-controls {
+  grid-template-columns: minmax(0, 1fr) minmax(205px, .7fr);
+}
+.offer-filter .catalog-controls input,
+.offer-filter .catalog-controls select {
+  border-color: var(--control-border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+}
+.offer-filter .local-switch {
+  cursor: pointer;
+  min-height: 36px;
+  font-size: 14px;
+}
+.offer-filter input[type="checkbox"] {
+  accent-color: var(--terra);
+}
+.offer-results .catalog-status {
+  min-height: 22px;
+  margin-block: 15px 9px;
+}
+.offer-rows {
+  display: grid;
+  gap: 10px;
+}
+.offer-rows > .offer-card {
+  display: grid;
+  grid-template-columns: minmax(0, clamp(86px, 17vw, 224px)) minmax(0, 1fr) auto;
+  grid-template-areas: "image copy add";
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 23px);
+  padding: clamp(8px, 1.2vw, 13px);
+  background: var(--surface);
+  border: 1px solid var(--catalog-line);
+  border-radius: 6px;
+}
+.offer-rows > .offer-card:has([data-pick][aria-pressed="true"]) {
+  border-color: #b3996d;
+  background: #f9f4ea;
+}
+.offer-card .offer-thumb {
+  grid-area: image;
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.58;
+  padding: 0;
+  overflow: hidden;
+  background: var(--surface-soft);
+  border-radius: 3px;
+}
+.offer-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.offer-thumb:hover { outline: 1px solid var(--control-border); }
+.offer-copy {
+  grid-area: copy;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.offer-copy h3 {
+  font-size: clamp(25px, 3.1vw, 44px);
+  letter-spacing: -.015em;
+  line-height: 1.02;
+  margin-block: 4px 7px;
+}
+.offer-copy p {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.offer-category {
+  color: var(--terra);
+  font-size: 12px;
+  font-weight: 650;
+}
+.offer-add {
+  grid-area: add;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 44px;
+  min-width: 44px;
+  border-radius: 4px;
+  border: 1px solid var(--control-border);
+  padding: 4px 9px;
+  font-weight: 650;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.offer-add [data-pick-icon] {
+  font-size: 21px;
+  line-height: 1;
+}
+.offer-add:hover, .offer-add[aria-pressed="true"] {
+  background: var(--catalog-accent);
+  border-color: #91784e;
+}
+.offer-layout .brief-panel {
+  background: var(--forest);
+  color: var(--paper);
+  border: 0;
+  border-top: 4px solid var(--gold);
+  border-radius: 5px;
+  box-shadow: 0 12px 24px #15253219;
+  scroll-margin-top: 16px;
+}
+.offer-layout .brief-panel h2 {
+  font-size: clamp(36px, 4vw, 60px);
+  margin-bottom: 8px;
+}
+.offer-layout .brief-panel li small,
+.offer-layout .brief-panel .catalog-status {
+  color: #cedbe2;
+}
+.offer-layout .brief-panel [data-brief-status]:empty { display: none; }
+.offer-layout .brief-panel .ent-action {
+  gap: 8px;
+  background: var(--gold);
+  color: var(--ink);
+  border-radius: 4px;
+}
+.offer-layout .brief-panel .ent-action:hover {
+  background: var(--gold-hover);
+}
+.offer-layout .brief-panel .ent-link {
+  display: flex;
+}
+@media (max-width: 800px) {
+  .offer-catalog .offer-layout { grid-template-columns: minmax(0, 1fr); }
+  .offer-catalog .brief-panel { position: static; }
+  .offer-card [data-pick-label] { display: none; }
+}
+@media (max-width: 740px) {
+  [data-offer-page] .brief-dock:not(.at-brief) {
+    left: auto;
+    gap: 12px;
+    border-radius: 4px;
+  }
+}
+@media (max-width: 560px) {
+  .offer-filter .catalog-controls { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+  .offer-shortcuts { grid-template-columns: minmax(0, 1fr); }
+  .offer-shortcuts button { min-height: 86px; }
+  .offer-shortcuts button::after {
+    background: linear-gradient(90deg, #13232eed, #13232e86 65%, #13232e38);
+  }
+  .offer-shortcuts span { align-items: center; }
+  .offer-rows > .offer-card {
+    grid-template-columns: minmax(0, clamp(66px, 23vw, 110px)) minmax(0, 1fr) 44px;
+    align-items: start;
+  }
+  .offer-card .offer-thumb { aspect-ratio: 1.05; }
+  .offer-copy h3 { font-size: clamp(23px, 5.55vw, 28px); }
+  .offer-copy p { font-size: 13px; }
+}

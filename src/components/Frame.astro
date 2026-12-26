@@ -1,0 +1,285 @@
+---
+import { company, type Lang } from "../data/company";
+import { services } from "../data/catalog";
+import { pages, path, local } from "../data/pages";
+import Icon from "./Icon.astro";
+import "../styles/site.css";
+import "../styles/chrome.css";
+import "../styles/enterprise.css";
+import "../styles/spatial.css";
+import "@fontsource-variable/instrument-sans/wght.css";
+import "@fontsource/barlow-condensed/latin-600.css";
+import "@fontsource/barlow-condensed/latin-700.css";
+import displayFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-600-normal.woff2?url";
+interface Props {
+  lang: Lang;
+  id: string;
+}
+const { lang, id } = Astro.props,
+  t = local(lang),
+  url = (s: string) => path(lang, s),
+  p = pages.find((x) => x.id === id)!,
+  alt = lang === "es" ? "en" : "es";
+const abs = (l: Lang) => new URL(path(l, id), Astro.site).href;
+const nav = [
+  ["destinos", t("Destinos", "Destinations")],
+  ["estados", t("Atlas 3D", "3D Atlas")],
+  ["empresas", t("Para empresas", "Corporate")],
+];
+const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
+---
+
+<!doctype html>
+<html
+  {lang}
+  style={Object.entries(company.colors)
+    .map(([k, v]) => "--" + k + ":" + v)
+    .join(";")}
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      as="font"
+      href={displayFont}
+      crossorigin="anonymous"
+      type="font/woff2"
+    />
+    <title>{p.title[lang]} | {company.name}</title>
+    <meta name="description" content={p.desc[lang]} />
+    <meta
+      name="robots"
+      content={indexable ? "index,follow" : "noindex,nofollow"}
+    />
+    <link rel="canonical" href={abs(lang)} />
+    {company.languages.map((l) => (
+      <link rel="alternate" hreflang={l} href={abs(l)} />
+    ))}
+    <link rel="alternate" hreflang="x-default" href={abs("es")} />
+    <meta property="og:title" content={p.title[lang] + " | " + company.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === "es" ? "es_MX" : "en_US"} />
+    <meta property="og:description" content={p.desc[lang]} />
+    <meta property="og:url" content={abs(lang)} />
+    <meta
+      property="og:image"
+      content={new URL("/fotos/cdmx-960.webp", Astro.site).href}
+    />
+    <link rel="icon" href={company.logo} />
+    {id === "" && (
+      <link
+        rel="preload"
+        as="image"
+        type="image/avif"
+        fetchpriority="high"
+        imagesrcset="/fotos/cdmx-480.avif 480w, /fotos/cdmx-720.avif 720w, /fotos/cdmx-960.avif 960w, /fotos/cdmx-1440.avif 1440w"
+        imagesizes="(max-width: 700px) 100vw, 65vw"
+      />
+    )}
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        name: p.title[lang],
+        description: p.desc[lang],
+        inLanguage: lang,
+        url: abs(lang),
+      })}
+    />
+  </head>
+  <body class:list={[id === "" && "home-page"]}>
+    <a class="skip" href="#main">
+      {t("Saltar al contenido", "Skip to content")}
+    </a>
+    <header class="masthead">
+      <div class="top wrap">
+        <a class="brand" href={url("")}>
+          <img src={company.logo} width="47" height="47" alt="" />
+          <span>
+            {company.name.split(" ")[0]}
+            <small>{company.name.split(" ").slice(1).join(" ")}</small>
+          </span>
+        </a>
+        <nav class="desktop" aria-label={t("Principal", "Main navigation")}>
+          <details class="drop">
+            <summary>
+              {t("Experiencias", "Experiences")} <Icon name="down" size={13} />
+            </summary>
+            <div class="drop-list">
+              <a href={url("servicios")}>
+                {t("Toda la colección", "Full collection")}
+              </a>
+              {services.map((s) => (
+                <a href={url(s.id)}>{s.name[lang]}</a>
+              ))}
+            </div>
+          </details>
+          {nav.map(([key, label]) => (
+            <a href={url(key)} aria-current={key === id ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+          <a href={url("contacto")}>{t("Contacto", "Contact")}</a>
+        </nav>
+        <div class="tools">
+          <details class="drop language">
+            <summary
+              aria-label={
+                lang.toUpperCase() +
+                " · " +
+                t("Seleccionar idioma", "Select language")
+              }
+            >
+              {lang.toUpperCase()}
+            </summary>
+            <div class="drop-list">
+              <a hreflang="es" href={path("es", id)}>
+                Español
+              </a>
+              <a hreflang="en" href={path("en", id)}>
+                English
+              </a>
+            </div>
+          </details>
+          <a class="nav-cta editorial-link" href={url("disena")}>
+            {t("Diseña tu experiencia", "Design your experience")}
+          </a>
+          <button
+            class="mobile-toggle icon"
+            aria-label={t("Abrir menú", "Open menu")}
+            data-open={t("Abrir menú", "Open menu")}
+            data-close={t("Cerrar menú", "Close menu")}
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+          >
+            <span class="menu-lines" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <nav
+        id="mobile-nav"
+        class="mobile-nav"
+        hidden
+        aria-label={t("Menú móvil", "Mobile menu")}
+      >
+        <div class="menu-primary">
+          {[
+            ["servicios", t("Experiencias", "Experiences")],
+            ["destinos", t("Destinos", "Destinations")],
+            ["estados", t("Atlas 3D", "3D Atlas")],
+            ["empresas", t("Para empresas", "Corporate")],
+          ].map(([key, label]) => (
+            <a href={url(key)}>{label}</a>
+          ))}
+        </div>
+        <div class="menu-secondary">
+          {[
+            ["nosotros", t("Nosotros", "About")],
+            ["galeria", t("Galería", "Gallery")],
+            ["contacto", t("Contacto", "Contact")],
+          ].map(([key, label]) => (
+            <a href={url(key)}>{label}</a>
+          ))}
+          <a class="editorial-link" href={url("disena")}>
+            {t("Diseña tu viaje", "Design your journey")}
+          </a>
+        </div>
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="foot wrap">
+        <div>
+          <a class="brand foot-brand" href={url("")}>
+            <img src={company.logo} width="46" height="46" alt="" />
+            <span>
+              {company.name.split(" ")[0]}
+              <small>{company.name.split(" ").slice(1).join(" ")}</small>
+            </span>
+          </a>
+          <p>{company.tagline[lang]}.</p>
+        </div>
+        <div>
+          <b>{t("Explorar", "Explore")}</b>
+          {[
+            ...nav,
+            ["galeria", t("Galería", "Gallery")],
+            ["contacto", t("Contacto", "Contact")],
+          ].map(([key, label]) => (
+            <a href={url(key)}>{label}</a>
+          ))}
+        </div>
+        <div>
+          <b>{t("Servicios", "Services")}</b>
+          {services.map((s) => (
+            <a href={url(s.id)}>{s.name[lang]}</a>
+          ))}
+        </div>
+        <div>
+          <b>{t("Planea tu visita", "Plan your visit")}</b>
+          <a href={url("disena")}>
+            {t("Diseña tu experiencia", "Design your experience")}
+          </a>
+          <a href={path(alt, id)}>{lang === "es" ? "English" : "Español"}</a>
+          {Object.entries(company.socials)
+            .filter(([, v]) => v)
+            .map(([k, v]) => (
+              <a href={v}>{k}</a>
+            ))}
+        </div>
+      </div>
+      <div class="foot-end wrap">
+        <span>
+          {company.name} ·{" "}
+          {t("Propuesta de Innova Network", "An Innova Network proposal")}
+        </span>
+        <a href={url("legal")}>
+          {t("Información legal y créditos", "Legal information and credits")}
+        </a>
+      </div>
+    </footer>
+    <script>
+      const masthead = document.querySelector<HTMLElement>(".masthead")!;
+      const toggle = masthead.querySelector<HTMLButtonElement>(".mobile-toggle")!;
+      const menu = masthead.querySelector<HTMLElement>("#mobile-nav")!;
+      function closeMenu() {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", toggle.dataset.open!);
+      }
+      toggle.addEventListener("click", () => {
+        menu.hidden = !menu.hidden;
+        toggle.setAttribute("aria-expanded", String(!menu.hidden));
+        toggle.setAttribute(
+          "aria-label",
+          menu.hidden ? toggle.dataset.open! : toggle.dataset.close!,
+        );
+      });
+      document.addEventListener("click", (e) => {
+        document.querySelectorAll("details.drop[open]").forEach((el) => {
+          if (!el.contains(e.target as Node)) el.removeAttribute("open");
+        });
+        if (!masthead.contains(e.target as Node)) closeMenu();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          document
+            .querySelectorAll<HTMLDetailsElement>("details.drop[open]")
+            .forEach((el) => {
+              el.open = false;
+              el.querySelector("summary")?.focus();
+            });
+          if (!menu.hidden) {
+            closeMenu();
+            toggle.focus();
+          }
+        }
+      });
+      matchMedia("(min-width: 1001px)").addEventListener("change", closeMenu);
+    </script>
+  </body>
+</html>

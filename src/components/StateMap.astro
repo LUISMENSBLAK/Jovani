@@ -1,0 +1,44 @@
+---
+import geometry from "../data/mexico-states.json";
+import { states } from "../data/states";
+import { local, path } from "../data/pages";
+import type { Lang } from "../data/company";
+interface Props {
+  lang: Lang;
+  selected?: string;
+  interactive?: boolean;
+}
+const { lang, selected, interactive = false } = Astro.props;
+const t = local(lang);
+const shapes: Record<string, string> = geometry;
+---
+
+<svg
+  class="country-map"
+  viewBox="0 0 756 465"
+  role={interactive ? "group" : "img"}
+  aria-label={t(
+    "Mapa de las 32 entidades federativas",
+    "Map of the 32 federal entities",
+  )}
+>
+  {states.map((state) => {
+    const shape = shapes[state.id];
+    return interactive ? (
+      <a
+        href={path(lang, "estados/" + state.id)}
+        data-map-state={state.id}
+        aria-label={state.name[lang]}
+        aria-current={state.id === selected ? "page" : undefined}
+      >
+        <path d={shape} vector-effect="non-scaling-stroke" />
+      </a>
+    ) : (
+      <path
+        d={shape}
+        class:list={{ selected: state.id === selected }}
+        vector-effect="non-scaling-stroke"
+      />
+    );
+  })}
+</svg>

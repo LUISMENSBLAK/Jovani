@@ -1,0 +1,137 @@
+---
+import { offersFor } from "../data/offers";
+import { regions, states } from "../data/states";
+import { local, path } from "../data/pages";
+import type { Lang } from "../data/company";
+import TerrainStage from "./TerrainStage.astro";
+const { lang } = Astro.props as { lang: Lang };
+const t = local(lang);
+const list = [...states].sort((a, b) =>
+  a.name[lang].localeCompare(b.name[lang], lang),
+);
+const total = states
+  .reduce((sum, state) => sum + offersFor(state).length, 0)
+  .toLocaleString(lang === "es" ? "es-MX" : "en-US");
+---
+
+<div data-state-index>
+  <section class="geography-hero">
+    <div class="wrap geography-grid">
+      <div>
+        <p class="ent-kicker">{t("Catálogo nacional", "National catalogue")}</p>
+        <h1>
+          {t("México,", "Mexico,")}
+          <br />
+          <em>{t("estado por estado.", "state by state.")}</em>
+        </h1>
+        <p>
+          {t(
+            `Explora ${total} ideas de actividades, servicios y logística para construir una propuesta.`,
+            `Browse ${total} activity, service and logistics ideas for your next brief.`,
+          )}
+        </p>
+        <a class="ent-link" href="#directorio">
+          {t("Buscar un estado", "Find a state")}
+        </a>
+      </div>
+      <TerrainStage {lang} />
+    </div>
+  </section>
+  <section id="directorio" class="wrap national-directory">
+    <header class="ent-section-title">
+      <h2>{t("Directorio de estados", "State directory")}</h2>
+      <p>
+        {t(
+          "Cada entidad reúne opciones locales y servicios de operación sujetos a cotización.",
+          "Every state includes local ideas and operational services available to enquire about.",
+        )}
+      </p>
+    </header>
+    <div class="catalog-controls">
+      <label>
+        {t("Buscar por estado o lugar", "Search by state or place")}
+        <input
+          type="search"
+          data-state-search
+          placeholder={t(
+            "Ej. Oaxaca o Monte Albán",
+            "E.g. Oaxaca or Monte Albán",
+          )}
+        />
+      </label>
+      <label>
+        {t("Región", "Region")}
+        <select data-region-filter>
+          <option value="">{t("Todo México", "All of Mexico")}</option>
+          {Object.entries(regions).map(([id, label]) => (
+            <option value={id}>{label[lang]}</option>
+          ))}
+        </select>
+      </label>
+    </div>
+    <p class="catalog-status" data-state-status aria-live="polite"></p>
+    <div class="state-directory">
+      {list.map((state) => (
+        <a
+          href={path(lang, "estados/" + state.id)}
+          data-state-row={state.id}
+          data-region={state.region}
+          data-search={[state.name.es, state.name.en, ...state.places].join(
+            " ",
+          )}
+        >
+          <div class="state-directory-name">
+            <h3>{state.name[lang]}</h3>
+            <span>{regions[state.region][lang]}</span>
+          </div>
+          <p>{state.introduction[lang]}</p>
+          <span class="state-directory-count">
+            {offersFor(state).length} {t("opciones", "options")}
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</div>
+
+<script>
+  import { normalizeSearch } from "../scripts/catalog-ui";
+  const index = document.querySelector<HTMLElement>("[data-state-index]")!;
+  const search = index.querySelector<HTMLInputElement>("[data-state-search]")!;
+  const region = index.querySelector<HTMLSelectElement>(
+    "[data-region-filter]",
+  )!;
+  const status = index.querySelector<HTMLElement>("[data-state-status]")!;
+  const rows = [...index.querySelectorAll<HTMLElement>("[data-state-row]")];
+  const es = document.documentElement.lang === "es";
+  function filterStates() {
+    const query = normalizeSearch(search.value.trim());
+    let visible = 0;
+    for (const row of rows) {
+      row.hidden = !(
+        normalizeSearch(row.dataset.search!).includes(query) &&
+        (!region.value || row.dataset.region === region.value)
+      );
+      if (!row.hidden) visible++;
+    }
+    if (!query && !region.value) {
+      status.textContent = "";
+    } else if (visible === 0) {
+      status.textContent = es
+        ? "No encontramos coincidencias. Prueba otro término."
+        : "No results. Try a different search.";
+    } else if (visible === 1) {
+      status.textContent = es ? "1 entidad encontrada" : "1 state found";
+    } else {
+      status.textContent = visible + (es ? " entidades encontradas" : " states found");
+    }
+  }
+  search.value = (
+    new URLSearchParams(location.search).get("buscar") || ""
+  ).slice(0, 100);
+  search.addEventListener("input", filterStates);
+  region.addEventListener("change", filterStates);
+  filterStates();
+  if (search.value && !location.hash)
+    document.querySelector("#directorio")?.scrollIntoView();
+</script>

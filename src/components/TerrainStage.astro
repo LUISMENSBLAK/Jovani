@@ -1,0 +1,125 @@
+---
+import { states } from "../data/states";
+import { local } from "../data/pages";
+import type { Lang } from "../data/company";
+import StateMap from "./StateMap.astro";
+
+interface Props {
+  lang: Lang;
+  selected?: string;
+}
+const { lang, selected } = Astro.props;
+const t = local(lang);
+const state = states.find((item) => item.id === selected);
+const context = state?.name[lang] ?? t("México", "Mexico");
+const stageLabel = t("Relieve de " + context, "Relief of " + context);
+---
+
+<div
+  class="terrain-stage"
+  data-terrain
+  data-state={selected}
+  data-context={context}
+>
+  <div class="terrain-caption">
+    <strong>{stageLabel}</strong>
+    <button class="terrain-optin" type="button" data-terrain-optin hidden>
+      {t("Activar vista 3D", "Enable 3D view")}
+    </button>
+    <div class="terrain-controls" data-terrain-tools hidden>
+      <button
+        type="button"
+        class="terrain-icon"
+        data-command="zoom-in"
+        aria-label={t("Acercar", "Zoom in")}
+      >
+        +
+      </button>
+      <button
+        type="button"
+        class="terrain-icon"
+        data-command="zoom-out"
+        aria-label={t("Alejar", "Zoom out")}
+      >
+        −
+      </button>
+      <button type="button" data-command="reset">
+        {t("Centrar", "Reset view")}
+      </button>
+      <button type="button" data-command="flat" aria-pressed="false">
+        {t("Vista plana", "Flat view")}
+      </button>
+    </div>
+  </div>
+  <div class="terrain-viewport">
+    <div class="terrain-flat" data-terrain-flat>
+      <StateMap {lang} {selected} interactive />
+    </div>
+    <canvas
+      data-terrain-canvas
+      hidden
+      tabindex="0"
+      aria-label={t(
+        "Relieve interactivo. Usa las flechas para girar y las teclas más y menos para acercar o alejar.",
+        "Interactive relief. Use arrow keys to rotate and plus or minus to zoom.",
+      )}
+    ></canvas>
+  </div>
+  <div class="terrain-footer">
+    <span data-terrain-status aria-live="polite">
+      {context}
+    </span>
+    <a data-terrain-link hidden>
+      {t("Abrir catálogo", "Open catalogue")}
+    </a>
+    <small data-terrain-help hidden>
+      {t("Arrastra para girar", "Drag to rotate")}
+    </small>
+  </div>
+</div>
+
+<script>
+  const stages = [...document.querySelectorAll<HTMLElement>("[data-terrain]")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  async function load(stage: HTMLElement) {
+    const optIn = stage.querySelector<HTMLButtonElement>(
+      "[data-terrain-optin]",
+    )!;
+    optIn.hidden = true;
+    const canvas = stage.querySelector<HTMLCanvasElement>("canvas")!;
+    const context = canvas.getContext("webgl2", {
+      alpha: true,
+      antialias: true,
+      powerPreference: "low-power",
+    });
+    if (!context) return;
+    try {
+      const { mountTerrain } = await import("../scripts/terrain");
+      mountTerrain(stage, canvas, context);
+    } catch {
+      // The SVG map remains available when WebGL initialization fails.
+    }
+  }
+  const lazy = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        lazy.unobserve(entry.target);
+        const stage = entry.target as HTMLElement;
+        if (reduced.matches) {
+          const optIn = stage.querySelector<HTMLButtonElement>(
+            "[data-terrain-optin]",
+          )!;
+          optIn.hidden = false;
+          optIn.addEventListener("click", () => void load(stage), {
+            once: true,
+          });
+        } else {
+          void load(stage);
+        }
+      }
+    },
+    { rootMargin: "160px" },
+  );
+  stages.forEach((stage) => lazy.observe(stage));
+</script>
