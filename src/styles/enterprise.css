@@ -1,10 +1,10 @@
 :root {
   --night: var(--forest);
   --ocean-deep: var(--forest);
-  --ocean-light: #2b4656;
+  --ocean-light: var(--forest-light);
   --copper: var(--gold);
   --clay: var(--terra);
-  --faint-line: #a8b7be80;
+  --faint-line: #a3af8c80;
 }
 .sr-only {
   position: absolute;
@@ -73,7 +73,7 @@
 }
 
 .home-page .cover {
-  background: #182a36;
+  background: var(--forest-deep);
 }
 .home-page .cover-scene {
   inset-inline-start: 27%;
@@ -82,17 +82,17 @@
   background:
     linear-gradient(
       90deg,
-      #182a36 2%,
-      #182a36ab 23%,
-      #182a3622 54%,
+      var(--forest-deep) 2%,
+      #18250fab 23%,
+      #18250f22 54%,
       transparent 85%
     ),
     linear-gradient(
       180deg,
-      #14232d99,
+      #18250f99,
       transparent 33%,
       transparent 62%,
-      #14232dcc
+      #18250fcc
     );
 }
 .home-page .cover-photo {
@@ -107,11 +107,11 @@
   margin-bottom: 25px;
 }
 .home-page .cover h1 em {
-  color: #f8d7b6;
+  color: #f5dc8c;
   font-size: 0.49em;
 }
 .home-page .cover-copy .ent-kicker {
-  color: #f2cfac;
+  color: #f1d570;
   margin-bottom: 27px;
 }
 .home-page .cover-copy .cover-intro {
@@ -139,21 +139,21 @@
   padding: 8px 13px;
   border: 1px solid #fff3e169;
   border-radius: 4px;
-  background: #152532d9;
+  background: #263617e0;
   color: var(--cream);
   font: 600 13px/1.35 var(--sans);
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 .cover-shortcut svg {
   flex: none;
-  color: #e7c797;
+  color: #ead279;
 }
 .cover-shortcut:hover {
   background: var(--ocean-light);
-  border-color: #e7c797;
+  border-color: #ead279;
 }
 .cover-shortcut:focus-visible {
-  outline-color: #e7c797;
+  outline-color: #ead279;
 }
 @media (max-width: 520px) {
   .cover-shortcuts {
@@ -162,15 +162,15 @@
   }
 }
 .home-page .atlas {
-  background: #142c38;
+  background: var(--forest-deep);
 }
 .home-page .atlas-map {
-  background-color: #1b3842;
+  background-color: #263b1d;
 }
 
 .home-finder {
-  background: #e8dfd1;
-  border-bottom: 1px solid #c8b9a2;
+  background: var(--gold-soft);
+  border-bottom: 1px solid #cfc29d;
 }
 .finder-layout {
   display: grid;
@@ -191,7 +191,7 @@
 .finder-layout form {
   display: flex;
   min-width: 0;
-  border: 1px solid #a79885;
+  border: 1px solid #968965;
 }
 .finder-layout input {
   flex: 1 1 0;
@@ -206,7 +206,7 @@
   color: #fff5e4;
 }
 .finder-layout button:hover {
-  background: #254a58;
+  background: var(--forest-light);
   color: #fff5e4;
 }
 
@@ -234,7 +234,7 @@
 }
 .geography-grid h1 em,
 .enterprise-hero-grid h1 em {
-  color: #e7c797;
+  color: #ead279;
   font-size: 0.69em;
 }
 .geography-grid p:not(.ent-kicker),
@@ -259,15 +259,15 @@
   overflow: visible;
 }
 .country-map path {
-  fill: #447282;
-  stroke: #b1c9c4;
+  fill: #617d40;
+  stroke: #c4d2a7;
   stroke-width: 0.8;
   transition: fill 150ms ease;
 }
 .country-map a:hover path,
 .country-map a:focus-visible path,
 .country-map path.selected {
-  fill: #efb590;
+  fill: #e5b924;
   stroke: #fff3de;
 }
 .country-map a:focus-visible {
@@ -298,7 +298,7 @@
   border: 1px solid var(--control-border);
   border-radius: 0;
   background: #fffcf6;
-  color: #172f39;
+  color: var(--ink);
   font-size: 14px;
   width: 100%;
   min-width: 0;
@@ -324,7 +324,7 @@
   border-bottom: 0;
 }
 .state-directory > a:hover {
-  background: #e8edef;
+  background: var(--surface-soft);
 }
 .state-directory-name h3 {
   font-size: clamp(28px, 3.5vw, 43px);
@@ -342,22 +342,22 @@
 }
 
 .state-hero {
-  --state-color: #1d3344;
+  --state-color: #283a1d;
   color: #fff5e9;
   background: var(--state-color);
   padding-block: clamp(32px, 5vw, 76px);
 }
 .state-hero[data-region="pacifico"] {
-  --state-color: #233949;
+  --state-color: #35462a;
 }
 .state-hero[data-region="centro"] {
-  --state-color: #2c3e4c;
+  --state-color: #3e4b25;
 }
 .state-hero[data-region="golfo"] {
-  --state-color: #263d4a;
+  --state-color: #2e472e;
 }
 .state-hero[data-region="peninsula"] {
-  --state-color: #233b50;
+  --state-color: #35462a;
 }
 .state-hero h1 {
   font-size: clamp(64px, 9.5vw, 155px);
@@ -510,7 +510,7 @@
 }
 .format-picker button::after {
   content: "";
-  background: linear-gradient(0deg, #10212ef8, #10212eb0 43%, #10212e18);
+  background: linear-gradient(0deg, #18250ff8, #18250fb0 43%, #18250f18);
   z-index: -1;
 }
 .format-picker button:hover { border-color: #9cabb2; }
@@ -560,15 +560,15 @@
 .format-copy p {
   margin-top: clamp(10px, 1.2vw, 15px);
   max-width: 44ch;
-  color: #dce5eb;
+  color: #e7ebd8;
 }
 .format-copy ul {
   margin: 15px 0 20px;
   padding-inline-start: 18px;
-  color: #dce5eb;
+  color: #e7ebd8;
   font-size: 13px;
 }
-.format-copy li::marker { color: #e7c797; }
+.format-copy li::marker { color: #ead279; }
 .format-copy .ent-action {
   gap: 8px;
   border-radius: 4px;
@@ -613,10 +613,10 @@
   .home-page .cover-scene::after {
     background: linear-gradient(
       180deg,
-      #162936a3,
+      #18250fa3,
       transparent 28%,
-      #182a3686 49%,
-      #182a36f3 100%
+      #18250f86 49%,
+      #18250ff3 100%
     );
   }
   .home-page .cover-inner {

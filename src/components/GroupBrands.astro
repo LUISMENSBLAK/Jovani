@@ -1,0 +1,19 @@
+---
+import type { Lang } from "../data/company";
+import { local } from "../data/pages";
+import BrandMark from "./BrandMark.astro";
+
+const { lang } = Astro.props as { lang: Lang };
+const t = local(lang);
+---
+
+<section class="group-brands" aria-labelledby="group-brands-title">
+  <div class="wrap group-brands-layout">
+    <h2 id="group-brands-title">{t("Nuestras marcas", "Our brands")}</h2>
+    <ul class="group-brand-list">
+      <li><BrandMark mark="hosted" /></li>
+      <li><BrandMark mark="amitie" /></li>
+      <li><BrandMark mark="rava" /></li>
+    </ul>
+  </div>
+</section>

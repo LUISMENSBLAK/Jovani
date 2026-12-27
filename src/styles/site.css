@@ -1,16 +1,4 @@
 :root {
-  --forest: #152532;
-  --paper: #faf9f6;
-  --ink: #1a2934;
-  --gold: #dab782;
-  --muted: #52606a;
-  --border: #d9dfe1;
-  --control-border: #76858d;
-  --surface: #fffefa;
-  --surface-soft: #edf1f3;
-  --gold-soft: #f1e7d5;
-  --gold-hover: #ebcc9d;
-  --focus-ring: #6484a1;
   --display: "Barlow Condensed", "Arial Narrow", sans-serif;
   --sans: "Instrument Sans Variable", system-ui, sans-serif;
 }
@@ -230,27 +218,6 @@ small {
   justify-content: space-between;
   gap: 25px;
 }
-.brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex: none;
-  color: var(--forest);
-}
-.brand span {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font: 600 27px/0.94 var(--display);
-  letter-spacing: 0.09em;
-}
-.brand small {
-  font-size: 8px;
-  letter-spacing: 0.43em;
-  font-weight: 600;
-  line-height: 1;
-  margin: 7px -3px 0 0;
-}
 .desktop,
 .tools {
   display: flex;
@@ -456,7 +423,7 @@ small {
   font-size: 14px;
 }
 footer {
-  background: #eeece3;
+  background: var(--surface-soft);
 }
 .foot {
   display: grid;
@@ -730,20 +697,6 @@ dt {
   .top {
     min-height: 66px;
   }
-  .brand img {
-    width: 36px;
-    height: 36px;
-  }
-  .brand {
-    gap: 7px;
-  }
-  .brand span {
-    font-size: 22px;
-  }
-  .brand small {
-    font-size: 7px;
-    letter-spacing: 0.35em;
-  }
   .tools {
     gap: 14px;
   }
@@ -877,10 +830,6 @@ dt {
   }
   .filter-row button {
     padding: 8px 12px;
-  }
-  .foot-brand img {
-    width: 40px;
-    height: 40px;
   }
 }
 @media (max-width: 370px) {

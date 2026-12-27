@@ -1,7 +1,7 @@
 :root {
   --night: var(--forest);
-  --sand: #e4d7ba;
-  --cream: #f7f0e2;
+  --sand: #efe0a5;
+  --cream: #fff9e8;
 }
 
 .editorial-link {
@@ -42,22 +42,6 @@
 }
 .masthead .top {
   min-height: 79px;
-}
-.masthead .brand {
-  gap: 7px;
-  color: inherit;
-}
-.masthead .brand img {
-  width: 36px;
-  height: 36px;
-}
-.masthead .brand span {
-  font-size: 25px;
-  letter-spacing: 0.075em;
-}
-.masthead .brand small {
-  font-size: 7px;
-  letter-spacing: 0.36em;
 }
 .masthead .desktop {
   gap: clamp(17px, 2.2vw, 36px);
@@ -230,13 +214,7 @@
   .masthead .nav-cta {
     display: none;
   }
-  .masthead .brand span {
-    font-size: 23px;
-  }
-  .masthead .brand img {
-    width: 32px;
-    height: 32px;
-  }
+
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition {

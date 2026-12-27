@@ -9,8 +9,8 @@
   position: relative;
   isolation: isolate;
   color: #fff3dc;
-  background: linear-gradient(150deg, #2c5564, #173442 44%, #0d222f);
-  border: 1px solid #a7c3c05c;
+  background: linear-gradient(150deg, #425d2c, #294222 44%, #18250f);
+  border: 1px solid #bac99a5c;
   box-shadow:
     0 1px 0 #c7d7ce80 inset,
     3px 8px 0 #08182382,
@@ -57,8 +57,8 @@
 .terrain-controls button:hover,
 .terrain-controls button:focus-visible,
 .terrain-controls button[aria-pressed="true"] {
-  border-color: #eabc9e;
-  color: #f9cb9d;
+  border-color: #d6b95e;
+  color: #f4db84;
 }
 .terrain-viewport {
   position: relative;
@@ -109,7 +109,7 @@
   color: #efdbc3;
 }
 .terrain-flat [data-map-state][aria-current="page"] path {
-  fill: #eabc9e;
+  fill: #d6b95e;
 }
 .geography-hero,
 .state-hero {

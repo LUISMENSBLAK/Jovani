@@ -3,10 +3,12 @@ import { company, type Lang } from "../data/company";
 import { services } from "../data/catalog";
 import { pages, path, local } from "../data/pages";
 import Icon from "./Icon.astro";
+import BrandMark from "./BrandMark.astro";
 import "../styles/site.css";
 import "../styles/chrome.css";
 import "../styles/enterprise.css";
 import "../styles/spatial.css";
+import "../styles/brand.css";
 import "@fontsource-variable/instrument-sans/wght.css";
 import "@fontsource/barlow-condensed/latin-600.css";
 import "@fontsource/barlow-condensed/latin-700.css";
@@ -66,7 +68,8 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
       property="og:image"
       content={new URL("/fotos/cdmx-960.webp", Astro.site).href}
     />
-    <link rel="icon" href={company.logo} />
+    <link rel="icon" type="image/svg+xml" href={company.favicon} />
+    <meta name="theme-color" content={company.colors.forest} />
     {id === "" && (
       <link
         rel="preload"
@@ -96,11 +99,7 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
     <header class="masthead">
       <div class="top wrap">
         <a class="brand" href={url("")}>
-          <img src={company.logo} width="47" height="47" alt="" />
-          <span>
-            {company.name.split(" ")[0]}
-            <small>{company.name.split(" ").slice(1).join(" ")}</small>
-          </span>
+          <BrandMark eager />
         </a>
         <nav class="desktop" aria-label={t("Principal", "Main navigation")}>
           <details class="drop">
@@ -195,11 +194,7 @@ const indexable = import.meta.env.PUBLIC_INDEXABLE === "true";
       <div class="foot wrap">
         <div>
           <a class="brand foot-brand" href={url("")}>
-            <img src={company.logo} width="46" height="46" alt="" />
-            <span>
-              {company.name.split(" ")[0]}
-              <small>{company.name.split(" ").slice(1).join(" ")}</small>
-            </span>
+            <BrandMark />
           </a>
           <p>{company.tagline[lang]}.</p>
         </div>

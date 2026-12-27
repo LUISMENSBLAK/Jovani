@@ -181,7 +181,7 @@
   content: "";
   width: 7px;
   height: 7px;
-  background: #19333b;
+  background: #304628;
   border: 1px solid #fff1cd;
   border-radius: 50%;
 }
@@ -194,7 +194,7 @@
   pointer-events: none;
   padding: 3px 6px;
   border-radius: 3px;
-  background: #10232c;
+  background: #203317;
   color: #fff3d8;
   font-size: 11px;
   line-height: 1.2;
@@ -230,7 +230,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #1b3842;
+  background: #263b1d;
 }
 .atlas-plate img {
   width: 100%;
@@ -243,7 +243,7 @@
   position: absolute;
   inset: 24% 0 0;
   pointer-events: none;
-  background: linear-gradient(transparent, #111f2aef);
+  background: linear-gradient(transparent, #18250ff4);
 }
 .atlas-plate-caption {
   position: absolute;

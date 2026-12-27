@@ -5,6 +5,7 @@ import { local, path } from "../data/pages";
 import Atlas from "./Atlas.astro";
 import FeaturedServices from "./FeaturedServices.astro";
 import ContactMailbox from "./ContactMailbox.astro";
+import GroupBrands from "./GroupBrands.astro";
 import Closing from "./Closing.astro";
 import Icon from "./Icon.astro";
 import "../styles/editorial.css";
@@ -129,3 +130,4 @@ const city = photos.find((photo) => photo.id === "cdmx")!;
 <Atlas {lang} />
 <Closing {lang} />
 <ContactMailbox {lang} />
+<GroupBrands {lang} />

@@ -1,4 +1,4 @@
-# MÉXICO SIGNATURE
+# Grupo HAR
 
 Propuesta privada de Innova Network para presentar viajes, hospitalidad y eventos personalizados en México. El nombre es provisional. La demostración se sirve en español en la raíz y en inglés en `/en/`.
 
@@ -65,7 +65,7 @@ Astro genera HTML estático a partir de TypeScript. Esta elección permite naveg
 
 ## Actualizar la presentación
 
-**Identidad.** La paleta usa azul tinta, blanco cálido, gris pizarra y ámbar suave. Edita `company.name`, `tagline` y `colors`. El encabezado compone el primer término del nombre sobre el resto. Para un logotipo definitivo, sustituye la marca en `public/marca.svg` o cambia la ruta en `company.logo`. Si el nuevo logotipo incluye su propio nombre, adapta el bloque `.brand` en `Frame.astro`. Los tonos de fondo, bordes y foco se controlan en `src/styles/site.css`.
+**Identidad.** Grupo HAR usa verde oliva, dorado y blanco cálido. La paleta se configura en `company.colors`. La cabecera, el pie y la sección de marcas usan el archivo `public/identidad/grupo-har-marcas.jpg`, con vistas de cada marca en `BrandMark.astro`. La pieza institucional completa aparece en `/nosotros/`.
 
 **Idiomas.** Los contenidos de catálogo emplean `bi(es, en)`. Los textos propios de cada componente usan `local(lang)` con ambas versiones juntas. Los segmentos ingleses se mapean en `enSlug`. Al añadir una página, completa el título, descripción, contenido y equivalente en ambos idiomas. El selector conserva la página y, dentro del configurador, las respuestas.
 

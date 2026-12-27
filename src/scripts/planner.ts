@@ -1,5 +1,5 @@
 import { experiences } from "../data/catalog";
-import { type Lang } from "../data/company";
+import { company, type Lang } from "../data/company";
 import { decodeBrief, type Category } from "../data/offers";
 import { local, path } from "../data/pages";
 
@@ -156,7 +156,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  const subject = t("Solicitud para México Signature", "Mexico Signature enquiry");
+  const subject = t("Solicitud para " + company.name, company.name + " enquiry");
   const items = catalogueItems();
   const body = [
     t("Nombre", "Name") + " — " + fullName.value.trim(),
@@ -180,7 +180,7 @@ prepared.querySelector<HTMLButtonElement>("[data-download]")!.addEventListener("
   const file = URL.createObjectURL(new Blob([draftText], { type: "text/plain;charset=utf-8" }));
   const link = document.createElement("a");
   link.href = file;
-  link.download = t("solicitud-mexico-signature.txt", "mexico-signature-enquiry.txt");
+  link.download = t("solicitud-grupo-har.txt", "grupo-har-enquiry.txt");
   link.click();
   setTimeout(() => URL.revokeObjectURL(file), 1000);
 });

@@ -1,0 +1,26 @@
+---
+import { company } from "../data/company";
+
+const crop = {
+  grupo: { name: company.name, x: 278, y: 121, width: 1228, height: 327 },
+  hosted: { name: "Hosted", x: 84, y: 537, width: 558, height: 143 },
+  amitie: { name: "Amitié", x: 722, y: 435, width: 383, height: 349 },
+  rava: { name: "RAVA DMC", x: 1210, y: 539, width: 492, height: 207 },
+} as const;
+
+interface Props {
+  mark?: keyof typeof crop;
+  eager?: boolean;
+}
+const { mark = "grupo", eager = false } = Astro.props;
+const { name, x, y, width, height } = crop[mark];
+const sourceWidth = 1774;
+const sourceHeight = 887;
+---
+
+<span
+  class:list={["brand-mark", "brand-mark-" + mark]}
+  style={`--mark-ratio:${width} / ${height};--mark-width:${sourceWidth / width * 100}%;--mark-x:${-x / width * 100}%;--mark-y:${-y / height * 100}%`}
+>
+  <img src={company.logo} alt={name} width={sourceWidth} height={sourceHeight} loading={eager ? "eager" : "lazy"} decoding="async" />
+</span>

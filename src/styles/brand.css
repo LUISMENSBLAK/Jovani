@@ -1,0 +1,78 @@
+.brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: #fff;
+}
+.brand-mark {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--mark-ratio);
+  overflow: hidden;
+  background: #fff;
+}
+.brand-mark img {
+  position: absolute;
+  width: var(--mark-width);
+  max-width: none;
+  height: auto;
+  inset: var(--mark-y) auto auto var(--mark-x);
+}
+.brand-mark-grupo {
+  width: clamp(118px, 13vw, 164px);
+}
+.group-brands {
+  padding-block: clamp(28px, 4vw, 55px);
+  background: #fff;
+  border-block: 1px solid var(--border);
+}
+.group-brands-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 2fr);
+  align-items: center;
+  gap: 18px 30px;
+}
+.group-brands h2 {
+  font-size: clamp(32px, 4vw, 55px);
+}
+.group-brand-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.group-brand-list li {
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  min-width: 0;
+  min-height: 84px;
+  padding-inline: clamp(7px, 2vw, 23px);
+}
+.group-brand-list li + li {
+  border-inline-start: 1px solid var(--border);
+}
+.brand-mark-hosted {
+  width: min(100%, 150px);
+}
+.brand-mark-amitie {
+  width: min(100%, 95px);
+}
+.brand-mark-rava {
+  width: min(100%, 138px);
+}
+.brand-presentation img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+@media (max-width: 650px) {
+  .group-brands-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+}

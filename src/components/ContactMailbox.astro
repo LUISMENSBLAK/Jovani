@@ -89,6 +89,8 @@ const sizes = ["1–10", "11–50", "51–200", "201–500", t("Más de 500", "O
   </div>
 </section>
 <script>
+  import { company } from "../data/company";
+
   for (const form of document.querySelectorAll<HTMLFormElement>("[data-mailbox]")) {
     const spanish = document.documentElement.lang === "es";
     const help = form.querySelector<HTMLElement>("[data-mailbox-help]")!;
@@ -115,7 +117,7 @@ const sizes = ["1–10", "11–50", "51–200", "201–500", t("Más de 500", "O
           : ""],
         [spanish ? "Tamaño de la empresa" : "Company size", read("size")],
       ].filter(([, value]) => value).map(([label, value]) => label + " — " + value);
-      const subject = spanish ? "Consulta para México Signature" : "Mexico Signature enquiry";
+      const subject = spanish ? "Consulta para " + company.name : company.name + " enquiry";
       const draft = [message, "", ...details].join("\r\n");
       if (form.dataset.email) {
         const recipient = encodeURIComponent(form.dataset.email).replace("%40", "@");
@@ -130,7 +132,7 @@ const sizes = ["1–10", "11–50", "51–200", "201–500", t("Más de 500", "O
       const file = URL.createObjectURL(new Blob([subject, "\r\n\r\n", draft], { type: "text/plain;charset=utf-8" }));
       const link = document.createElement("a");
       link.href = file;
-      link.download = spanish ? "consulta-mexico-signature.txt" : "mexico-signature-enquiry.txt";
+      link.download = spanish ? "consulta-grupo-har.txt" : "grupo-har-enquiry.txt";
       link.click();
       setTimeout(() => URL.revokeObjectURL(file), 1000);
       help.textContent = spanish ? "Borrador descargado." : "Draft downloaded.";
